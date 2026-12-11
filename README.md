@@ -64,6 +64,16 @@ These landmarks refer to the December 10 discussion in *Clegg Rd 9*. Explore the
 
 ## Residential appliance repair demo
 
+The dashboard also opens a second, read-only **Regional Equipment Model Agent**. A technician can select an area and equipment type to see which models appear in company records, then narrow the lookup to one address and one appliance. Cedar Court has four recorded washers across three properties. Two units have verified model DEMO-B400, one has DEMO-C210 and one has an unknown model. Two visits to the same unit count once. At Cedar Duplex, the prior label identifies the basement washer. The upstairs washer needs its own label photo. The lookup shows dated evidence and leaves orders and equipment records unchanged.
+
+Run the local evidence lookup from the repository root:
+
+```bash
+python3 bob-starter/regional_equipment_agent.py --area AREA-CEDAR --type Washer --site S-04 --unit AP-402
+```
+
+The browser preview runs the sample lookup locally. The Python command also supports an optional model review with `--live`. Configure `REGIONAL_MODEL_URL` with the full chat-completions endpoint, `REGIONAL_MODEL_NAME` with its model name and, if required, `REGIONAL_MODEL_KEY` in the environment. The model selects a verification question and supporting observations from the retrieved records. Local code checks those selections. The result reports `execution_mode` so a tester can distinguish a provider response from local lookup or fallback.
+
 The synthetic Toronto example follows two visits to **Cedar Duplex**, a property with two washers.
 
 1. **Look up the previous visit.** Work order `WO-004` records the basement washer, its verified model and the technician's field report. An approved reminder tied to the note asks staff to confirm which appliance the customer means when a property has several of the same kind.
@@ -94,6 +104,8 @@ If reviewing a handoff becomes a repeatable task for an AI agent, the team could
 - [ ] **Challenge materials.** Each member needs their IBM SkillsBuild certificate before development. Keep the team details and one documented example of Bob's contribution ready for the project page, slides and narrated demo. [Submission checklist](#three-minute-demo-and-submission)
 
 ## Datasets for the first prototype
+
+The [regional equipment evidence dataset](bob-starter/regional-equipment.json) links service area, property, physical unit, model observation, date and source. Its two extra archived properties support the regional comparison only. For a pilot, ask a repair partner for de-identified service records or a property manager for an equipment register with model-label or installation evidence. A manufacturer catalog can help normalize a model string once it has been observed. Keep a separate set of previously unseen properties and requests for evaluation, including unknown models, repeated visits and conflicting evidence. The lookup uses an existing model when configured and requires no fitting on these records. Run the [independent synthetic checks](bob-starter/test_regional_equipment_agent.py) with `python3 -B -m unittest discover -s bob-starter -p 'test_regional_equipment_agent.py' -v`. These exercise the lookup with separate test properties. Real-world accuracy still requires a field evaluation.
 
 Start with one service company's records. The starter package supplies [company records](bob-starter/company.json), a [sample SMS and call](bob-starter/inbox.json) and [supplementary operating records](bob-starter/operations.json). All are synthetic. These datasets supply evidence to the agent, capture decisions and make outcomes checkable. The proposed Bob-built application will write confirmed results to SQLite.
 
@@ -152,7 +164,7 @@ Give the founder's management workflow and the individual agent 75 seconds each.
 | Time | Screen | What to show |
 | --- | --- | --- |
 | 0:00–0:25 | **Founder setup** | Show the start options. Open the labeled sample company and Alex’s guide. Review what to record from the first customer and how to share intake, visits and callbacks now that Jamie has joined. Approve the suggested steps and open the starting workflow. |
-| 0:25–0:50 | **Customize dashboard** | Alex adds Property lookup, moves Team follow-ups to the top, removes the calendar and saves. Reopen the dashboard and look up Cedar Duplex. The sample’s three counts stay at 3 / 1 / 1. |
+| 0:25–0:50 | **Customize dashboard** | Alex pins the Regional Equipment Model Agent, moves Team follow-ups up and saves. Check the washers at Cedar Duplex. The upstairs unit has no verified model. The sample’s three counts stay at 3 / 1 / 1. |
 | 0:50–1:15 | **Delegate a step** | Open Alex’s existing callback on `WO-003`. In **Company workflows**, Alex opens **Repair visit**, selects Jamie to request any missing model-label photo on confirmation, and saves the new version. Reopen it to show the saved owner. |
 | 1:15–1:40 | **Agent input and lookup** | Open **Review with Repair Intake Agent** on the homeowner's SMS. Show the message beside the two equipment records, field note and intake reminder the agent retrieved. |
 | 1:40–2:10 | **Agent asks about missing details** | The SMS says the washer will not drain. Alex relays the agent's question and enters the homeowner's reply. The draft now identifies the upstairs washer and availability from 3 p.m. The model is still unknown. |
@@ -232,6 +244,10 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 ### 住宅家电维修演示
 
+第二个可独立打开的工具是 **Regional Equipment Model Agent（区域设备型号查询助手）**。维修师傅可以先看片区里实际记录过哪些型号，再查这次要修的具体设备。样例片区 Cedar Court 的三处住宅共记录四台洗衣机，两台核实为 DEMO-B400，一台为 DEMO-C210，一台型号未知。同一台机器维修两次仍只算一台。查 Cedar Duplex 时，地下室的铭牌可以核实地下室那台；楼上那台仍需客户提供自己的铭牌照片。每条观察都有来源和日期，查询不会改写设备档案或工单。
+
+在仓库根目录运行 `python3 bob-starter/regional_equipment_agent.py --area AREA-CEDAR --type Washer --site S-04 --unit AP-402` 即可复现。网页预览走本地查询；Python 版本还可以用 `--live` 让已配置的模型选择有依据的追问和引用。输出中的 `execution_mode` 标明本次是本地检索、真实模型复核，还是模型不可用后的本地回退。
+
 用多伦多虚构公司 Maple Leaf Appliance Repair 的两次上门，说明同一地址、不同设备之间怎样交接工作。Cedar Duplex 这处住宅楼上和地下室各有一台洗衣机。
 
 1. **查上次来修的设备。** 已完成的工单 `WO-004` 保存了地下室洗衣机、核实过的型号和现场记录。老板批准的提醒引用了这份记录，要求同一住宅有多台同类设备时，派工前先问清客户说的是哪一台。
@@ -262,6 +278,8 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 - [ ] **参赛材料。** 每位成员在开发前完成 IBM SkillsBuild 课程并保存证书。备好团队信息，开发时留下一例可核实的 Bob 使用记录，供项目页、幻灯片和带旁白的演示使用。[比赛交付清单](#比赛交付)
 
 ### 第一版需要哪些数据集
+
+[片区设备样例台账](bob-starter/regional-equipment.json)保存片区、物业、具体设备、型号、核实日期和来源。额外两处历史物业只参与区域统计。真实试点优先收集维修公司的脱敏历史工单，或物业的设备台账和安装、铭牌记录。产品目录可用来规范型号拼写；某台设备实际装在哪户则需要该户证据。保留一批未参与开发的物业案例作独立评估，检查型号、来源、去重，以及资料不足时是否正确追问。第一版使用现有模型和检索，业务台账不用于更新模型参数。[独立合成测试](bob-starter/test_regional_equipment_agent.py)另设虚构物业，检查重复记录、矛盾铭牌和无依据引用。真实准确率还要用维修团队留出的真实案例评估。
 
 启动包提供一家虚构公司的[公司档案](bob-starter/company.json)、[客户短信和模拟电话](bob-starter/inbox.json)和[补充经营记录](bob-starter/operations.json)。这些样例用来给 AI 提供可追溯的依据，并检验建议与实际记录是否一致。规划中的 Bob 应用会把员工确认后的结果写入 SQLite。
 
@@ -320,7 +338,7 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 | 时间 | 画面 | 想让观众看到什么 |
 | --- | --- | --- |
 | 0:00–0:25 | **创业引导** | 展示新建与打开样例两个入口。进入标注了“样例公司”的 Alex 创业引导，核对该从第一位客户开始记录什么、招到 Jamie 后接单、上门和回电应该怎样分工。确认建议的步骤并打开首个流程。 |
-| 0:25–0:50 | **定制 Dashboard** | Alex 添加住宅查询，把团队待办移到首位，移除首页日历并保存。重新打开首页，查找 Cedar Duplex。样例公司的三项指标仍为 3、1、1。 |
+| 0:25–0:50 | **定制 Dashboard** | Alex 把区域设备型号 Agent 放上首页，将团队待办移到前面并保存。在区域查询里选 Cedar Duplex 的楼上洗衣机，看到型号仍待核实。样例公司的三项指标仍为 3、1、1。 |
 | 0:50–1:15 | **老板亲自分工** | 打开 Alex 在 `WO-003` 上已有的回电待办。再从「公司流程」打开「上门维修」，指定新工单确认后由 Jamie 索取缺少的铭牌照片。保存并重新打开新版，让观众看见这一步归谁负责。 |
 | 1:15–1:40 | **Agent 接收输入、查找依据** | 在住户短信旁打开 **Review with Repair Intake Agent**，并排展示客户原话、助手查到的两台设备、上次维修记录和接单提醒。 |
 | 1:40–2:10 | **Agent 提出追问** | 客户只说洗衣机不排水。Alex 按助手的提示追问，录入客户答复。观众看到草稿更新为“楼上洗衣机、下午三点起有人在家”，型号仍待核实。 |

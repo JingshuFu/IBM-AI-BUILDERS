@@ -75,6 +75,7 @@
     <button type="button" id="maple-guide" aria-controls="maple-launch" aria-pressed="true">Founder guide</button>
     <button type="button" id="maple-home" aria-controls="maple-operations" aria-pressed="false">Company dashboard</button>
     <button type="button" id="maple-agent" aria-controls="maple-intake" aria-pressed="false">Repair Intake Agent</button>
+    <button type="button" id="maple-regional" aria-controls="maple-regional-page" aria-pressed="false">Regional Equipment Model Agent</button>
   </nav>
   <section class="page" id="maple-launch" aria-labelledby="maple-guide">
     <h2>Set up your repair business</h2><p class="context">Founder guide · Choose a fresh workspace or explore the Toronto sample company.</p>
@@ -194,6 +195,11 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
           </label>
           <p id="maple-property-data"></p>
           <p class="meta" id="maple-property-source"></p>
+          <button class="outline" type="button" id="maple-investigate-model">Check models around this address</button>
+        </section>
+        <section class="box" id="maple-regional-shortcut"><h3>Regional Equipment Model Agent</h3>
+          <p>Look up models observed in a service area, then verify the specific appliance for a visit.</p>
+          <button type="button" class="action" id="maple-open-regional">Look up equipment</button>
         </section>
 <section class="box" id="maple-stock">
   <h3>Stock &amp; supplier offers</h3>
@@ -229,6 +235,8 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
   <div data-expanded="populated">
     <p><strong id="maple-internal-name"></strong></p><p class="meta" id="maple-internal-scope"></p>
     <button class="action" id="maple-open-intake" type="button">Open intake</button>
+    <p><strong>Regional Equipment Model Agent</strong></p><p class="meta">In-house · Read-only area and unit evidence.</p>
+    <button class="action" id="maple-catalog-regional" type="button">Open equipment lookup</button>
     <details><summary>Third-party connector</summary>
       <p><strong id="maple-external-name"></strong></p><p class="meta" id="maple-external-scope"></p>
       <button class="action" id="maple-connect-offers" type="button">Connect sample reader</button>
@@ -256,6 +264,31 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
     </div>
   </section>
   <section class="page" id="maple-fresh-intake" hidden><h2>Repair Intake Agent</h2><p>This workspace has no incoming requests yet.</p><button type="button" class="outline" id="maple-open-example">Try the separate Toronto sample request</button></section>
+  <section class="page" id="maple-regional-page" aria-labelledby="maple-regional" hidden>
+    <h2>Check equipment before a visit</h2>
+    <p class="context">Regional Equipment Model Agent · Read-only sample lookup</p>
+    <p class="box" id="maple-rg-empty" hidden>This workspace has no sourced regional equipment observations yet. Start with a service area, a specific appliance, a dated verified model and its source.</p>
+    <div id="maple-rg-body">
+      <div class="cols">
+        <div class="box"><h3>Service area</h3>
+          <label class="field">Area<select id="maple-rg-area"></select></label>
+          <label class="field">Equipment type<select id="maple-rg-type"></select></label>
+          <label class="field">Property<select id="maple-rg-site"></select></label>
+          <label class="field">Unit<select id="maple-rg-unit"></select></label>
+        </div>
+        <div class="stack">
+          <section class="box"><h3>Models in company records</h3>
+            <p id="maple-rg-count"></p><div id="maple-rg-models"></div>
+          </section>
+          <section class="box rule" aria-live="polite"><h3 id="maple-rg-target">Before the visit</h3>
+            <p id="maple-rg-answer"></p><p id="maple-rg-next" class="pinned-note"></p>
+          </section>
+        </div>
+      </div>
+      <details class="settings"><summary>Inspect dated evidence</summary><div id="maple-rg-citations"></div></details>
+      <p class="meta">Fictional service records · Counts represent distinct observed units in this company's dataset.</p>
+    </div>
+  </section>
   <section class="page" id="maple-intake" aria-labelledby="maple-agent" hidden>
     <h2>Washer won’t drain</h2><p class="context" id="maple-intake-context">Cedar Duplex · MSG-101 · Simulated intake</p>
     <div id="maple-demo-source">
@@ -326,6 +359,138 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
     "completed_at": null
   },
   "duration": 60
+}
+</script>
+<script id="maple-regional-fixture" type="application/json">
+{
+  "synthetic": true,
+  "company_id": "COMP-01",
+  "as_of": "2026-12-10",
+  "scope": "Fictional service areas and equipment observed in this company's sample records. The two archived Cedar Court homes belong only to this lookup dataset.",
+  "areas": [
+    {
+      "id": "AREA-CEDAR",
+      "name": "Cedar Court"
+    },
+    {
+      "id": "AREA-BIRCH",
+      "name": "Birch Court"
+    }
+  ],
+  "sites": [
+    {
+      "id": "S-04",
+      "area_id": "AREA-CEDAR",
+      "name": "Cedar Duplex",
+      "address": "48 Demo Cedar Lane, Toronto"
+    },
+    {
+      "id": "ARCH-05",
+      "area_id": "AREA-CEDAR",
+      "name": "Cedar Row House",
+      "address": "52 Demo Cedar Lane, Toronto"
+    },
+    {
+      "id": "ARCH-06",
+      "area_id": "AREA-CEDAR",
+      "name": "Cedar Cottage",
+      "address": "56 Demo Cedar Lane, Toronto"
+    },
+    {
+      "id": "S-03",
+      "area_id": "AREA-BIRCH",
+      "name": "Birch Bungalow",
+      "address": "36 Demo Birch Lane, Toronto"
+    }
+  ],
+  "units": [
+    {
+      "id": "AP-401",
+      "site_id": "S-04",
+      "type": "Washer",
+      "location": "Basement"
+    },
+    {
+      "id": "AP-402",
+      "site_id": "S-04",
+      "type": "Washer",
+      "location": "Upstairs"
+    },
+    {
+      "id": "ARCH-501",
+      "site_id": "ARCH-05",
+      "type": "Washer",
+      "location": "Laundry room"
+    },
+    {
+      "id": "ARCH-601",
+      "site_id": "ARCH-06",
+      "type": "Washer",
+      "location": "Main floor"
+    },
+    {
+      "id": "AP-301",
+      "site_id": "S-03",
+      "type": "Refrigerator",
+      "location": "Kitchen"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-401A",
+      "unit_id": "AP-401",
+      "model": "DEMO-B400",
+      "kind": "model_label",
+      "source_id": "NOTE-01",
+      "observed_on": "2026-12-03",
+      "excerpt": "The basement washer label reads DEMO-B400."
+    },
+    {
+      "id": "OBS-402A",
+      "unit_id": "AP-402",
+      "model": null,
+      "kind": "occupant_report",
+      "source_id": "NOTE-02",
+      "observed_on": "2026-12-03",
+      "excerpt": "The resident identified a separate upstairs washer. The report contains no model number."
+    },
+    {
+      "id": "OBS-501A",
+      "unit_id": "ARCH-501",
+      "model": "DEMO-B400",
+      "kind": "model_label",
+      "source_id": "ARCH-LABEL-51",
+      "observed_on": "2026-10-08",
+      "excerpt": "Laundry-room washer nameplate photo shows DEMO-B400."
+    },
+    {
+      "id": "OBS-501B",
+      "unit_id": "ARCH-501",
+      "model": "DEMO-B400",
+      "kind": "service_record",
+      "source_id": "ARCH-VISIT-53",
+      "observed_on": "2026-11-11",
+      "excerpt": "Return visit verified the same DEMO-B400 label on the same laundry-room washer."
+    },
+    {
+      "id": "OBS-601A",
+      "unit_id": "ARCH-601",
+      "model": "DEMO-C210",
+      "kind": "model_label",
+      "source_id": "ARCH-LABEL-61",
+      "observed_on": "2026-11-20",
+      "excerpt": "Technician read DEMO-C210 on the main-floor washer."
+    },
+    {
+      "id": "OBS-301A",
+      "unit_id": "AP-301",
+      "model": null,
+      "kind": "occupant_report",
+      "source_id": "NOTE-03",
+      "observed_on": "2026-12-10",
+      "excerpt": "The intake follow-up records an access question. The refrigerator model is still missing."
+    }
+  ]
 }
 </script>
 <script id="maple-operations-fixture" type="application/json">
@@ -520,6 +685,12 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
       "name": "Repair Intake Agent",
       "provider": "In-house",
       "scope": "Read service history and prepare a work-order draft for review."
+    },
+    {
+      "id": "AGENT-REGIONAL",
+      "name": "Regional Equipment Model Agent",
+      "provider": "In-house",
+      "scope": "Read this company's regional equipment observations and cite model evidence for a selected unit."
     },
     {
       "id": "AGENT-OFFERS",
@@ -751,12 +922,12 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     visits: "Today’s visits", unassigned: "Unassigned work orders", finished: "Completed today",
     calendar: "Technician calendar", tasks: "Team follow-ups",
     workflow: "Repair visit workflow", shortcut: "Repair Intake Agent & dispatch", lookup: "Property lookup", knowledge: "Company knowledge",
-    stock: "Stock & supplier offers", results: "Operating results", catalog: "Agent catalog"
+    stock: "Stock & supplier offers", results: "Operating results", catalog: "Agent catalog", "regional-shortcut":"Regional Equipment Model Agent"
   };
   const standard = Object.keys(modules);
   const recommended = {
     first: ["lookup", "shortcut", "visits", "workflow"],
-    hire: ["tasks", "calendar", "workflow", "shortcut", "unassigned", "visits", "finished", "lookup", "knowledge", "stock", "results", "catalog"]
+    hire: ["tasks", "calendar", "workflow", "shortcut", "unassigned", "visits", "finished", "lookup", "regional-shortcut", "knowledge", "stock", "results", "catalog"]
   };
   function savedLayout(input, fallback) {
     return Array.isArray(input) ? [...new Set(input.filter(key => standard.includes(key)))] : fallback.slice();
@@ -782,7 +953,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     const page = snapshot?.privateContent?.view;
     const priv = snapshot?.privateContent || {};
     return {
-      view: ["home","agent","guide"].includes(page) ? page : "guide",
+      view: ["home","agent","guide","regional"].includes(page) ? page : "guide",
       blank:priv.blank === true, founder:restoreFounder(priv.founder),
       operations:priv.operations || {}, phone:saved.phone === true, consent:saved.consent === true,
       confirmedSource: saved.confirmedSource === "CALL-101" ? "CALL-101" : "MSG-101",
@@ -871,6 +1042,68 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     get("property-source").textContent = cedar ? "Service records · WO-004, NOTE-01 and NOTE-02" : "Service records · WO-003 and NOTE-03";
   }
   const callExample = JSON.parse(document.getElementById("maple-call-fixture").textContent);
+  const regionalData = JSON.parse(document.getElementById("maple-regional-fixture").textContent);
+  function setOptions(name, values, selected) {
+    const input = get(name);
+    input.replaceChildren(...values.map(([value,label])=>new Option(label,value)));
+    if (values.some(([value])=>value === selected)) input.value = selected;
+  }
+  setOptions("rg-area",regionalData.areas.map(a=>[a.id,a.name]),"AREA-CEDAR");
+  setOptions("rg-type",Array.from(new Set(regionalData.units.map(u=>u.type))).map(t=>[t,t]),"Washer");
+  function regionalLookup() {
+    if (state.blank) return;
+    const sites = regionalData.sites.filter(site=>site.area_id===get("rg-area").value);
+    setOptions("rg-site",[["","Entire area"],...sites.map(site=>[site.id,site.name+" · "+site.address])],get("rg-site").value);
+    const selectedSite = get("rg-site").value;
+    const type = get("rg-type").value;
+    const bySite = new Map(sites.map(site=>[site.id,site.name]));
+    const units = regionalData.units.filter(u=>bySite.has(u.site_id) && u.type===type);
+    const atSite = units.filter(u=>u.site_id===selectedSite);
+    setOptions("rg-unit",[["","Any / unknown"],...atSite.map(u=>[u.id,u.location+" · "+u.id])],get("rg-unit").value);
+    get("rg-unit").disabled = !atSite.length;
+    const observations = new Map(), verified = new Map(), totals = new Map();
+    let unresolved = 0;
+    for (const u of units) {
+      const rows = regionalData.observations.filter(r=>r.unit_id===u.id && r.observed_on<=regionalData.as_of);
+      observations.set(u.id,rows);
+      const models = [...new Set(rows.filter(r=>r.model && ["model_label","service_record"].includes(r.kind)).map(r=>r.model))];
+      verified.set(u.id,models);
+      if (models.length===1) totals.set(models[0],(totals.get(models[0])||0)+1);
+      else unresolved++;
+    }
+    get("rg-count").textContent = units.length + " distinct units across " + new Set(units.map(u=>u.site_id)).size + " properties · " + unresolved + " unresolved as of " + regionalData.as_of;
+    get("rg-models").replaceChildren(...[...totals].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).map(([model,count])=>{
+      const p=document.createElement("p"); p.textContent=model+" · "+count+(count===1?" verified unit":" verified units"); return p;
+    }));
+    const selectedUnit = get("rg-unit").value;
+    const target = selectedUnit ? atSite.find(u=>u.id===selectedUnit) : atSite.length===1 ? atSite[0] : null;
+    const targetModels = target ? verified.get(target.id) : [];
+    get("rg-target").textContent = target ? bySite.get(target.site_id)+" · "+target.location : selectedSite ? bySite.get(selectedSite) : "Before the visit";
+    let answer, next;
+    if (target) {
+      answer = targetModels.length===1 ? "Verified model for this unit: "+targetModels[0]+"." : targetModels.length>1 ? "Records conflict for this unit." : "The model for this specific unit is unknown.";
+      next = targetModels.length===1 ? "Confirm this is still the same appliance before selecting parts." : "Ask for a readable photo of this unit’s model label.";
+    } else if (selectedSite && atSite.length>1) {
+      answer = atSite.length+" matching appliances are recorded at this address.";
+      next = "Ask which floor or room the customer means.";
+    } else {
+      answer = units.length && !selectedSite ? "These are models documented during service visits in this area." : "No matching equipment is recorded for this selection.";
+      next = selectedSite ? "Request the unit location and a model-label photo." : "Choose a property and unit to check its own evidence.";
+    }
+    get("rg-answer").textContent=answer;
+    get("rg-next").textContent=next;
+    const evidence = get("rg-citations"); evidence.replaceChildren();
+    for (const u of units) {
+      for (const obs of observations.get(u.id)) {
+        const p=document.createElement("p"); p.className="entry";
+        p.textContent=(target?.id===u.id?"Selected unit · ":"Area record · ")+bySite.get(u.site_id)+" / "+u.location+" · "+obs.excerpt;
+        const source=document.createElement("small"); source.textContent=obs.observed_on+" · "+obs.source_id+" · "+obs.id;
+        p.append(source); evidence.append(p);
+      }
+    }
+    if (!evidence.childElementCount) evidence.textContent="No dated observations for this selection.";
+  }
+  for (const name of ["rg-area","rg-type","rg-site","rg-unit"]) get(name).addEventListener("change",regionalLookup);
   const extended = createExpandedModules(root, mapleOperations, {
     load: () => state.operations,
     save: (operations, message) => { state.operations = operations; update(message); },
@@ -901,7 +1134,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
       visits:"0 visits today", unassigned:"0 unassigned work orders", finished:"0 completed today",
       calendar:"No bookings yet.", tasks:"No outstanding follow-ups.", workflow:f.flow || "Use Founder guide to save your first workflow.",
       shortcut:"No incoming requests yet.", lookup:f.rows.map(row=>row.join(" · ")).join(" / ") || "Your first household will appear here.",
-      knowledge:"No approved company reminders yet.", stock:"No stock or supplier offers yet.", results:"No recorded receipts or trips yet.", catalog:"No external connections for this company."
+      knowledge:"No approved company reminders yet.", stock:"No stock or supplier offers yet.", results:"No recorded receipts or trips yet.", catalog:"No external connections for this company.", "regional-shortcut":"No regional model observations yet."
     };
     for (const key of keys) {
       const card = document.createElement("section");
@@ -1020,6 +1253,10 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     get("operations").hidden = view !== "home";
     get("intake").hidden = view !== "agent" || blank;
     get("fresh-intake").hidden = view !== "agent" || !blank;
+    get("regional-page").hidden = view !== "regional";
+    get("regional").setAttribute("aria-pressed",String(view === "regional"));
+    get("rg-empty").hidden = !blank;
+    get("rg-body").hidden = blank;
     get("home").setAttribute("aria-pressed", String(view === "home"));
     get("agent").setAttribute("aria-pressed", String(view === "agent"));
     get("total").textContent = step >= 2 ? "4" : "3";
@@ -1091,10 +1328,20 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
   function navigate(view) {
     selectedTool = "";
     state.view = view;
-    update({home:"Company dashboard.", agent:"Repair Intake Agent.", guide:"Founder guide."}[view]);
+    update({home:"Company dashboard.", agent:"Repair Intake Agent.", guide:"Founder guide.", regional:"Regional Equipment Model Agent."}[view]);
     get(view).focus();
   }
   get("guide").addEventListener("click", () => navigate("guide"));
+  for (const name of ["regional","open-regional","catalog-regional"]) get(name).addEventListener("click", () => {regionalLookup(); navigate("regional");});
+  get("investigate-model").addEventListener("click", () => {
+    const cedar=get("address").value==="cedar";
+    get("rg-area").value=cedar?"AREA-CEDAR":"AREA-BIRCH";
+    get("rg-type").value=cedar?"Washer":"Refrigerator";
+    regionalLookup();
+    get("rg-site").value=cedar?"S-04":"S-03";
+    get("rg-unit").value="";
+    regionalLookup(); navigate("regional");
+  });
   function openWorkspace(blank, view) {
     state.blank = blank;
     clearImport();
@@ -1219,6 +1466,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
   fillFounder();
   buildOptions();
   showProperty();
+  regionalLookup();
   render();
 })();
 </script>

@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "company_id": "COMP-01",
+  "as_of": "2026-12-10",
+  "scope": "Fictional service areas and equipment observed in this company's sample records. The two archived Cedar Court homes belong only to this lookup dataset.",
+  "areas": [
+    {"id": "AREA-CEDAR", "name": "Cedar Court"},
+    {"id": "AREA-BIRCH", "name": "Birch Court"}
+  ],
+  "sites": [
+    {"id": "S-04", "area_id": "AREA-CEDAR", "name": "Cedar Duplex", "address": "48 Demo Cedar Lane, Toronto"},
+    {"id": "ARCH-05", "area_id": "AREA-CEDAR", "name": "Cedar Row House", "address": "52 Demo Cedar Lane, Toronto"},
+    {"id": "ARCH-06", "area_id": "AREA-CEDAR", "name": "Cedar Cottage", "address": "56 Demo Cedar Lane, Toronto"},
+    {"id": "S-03", "area_id": "AREA-BIRCH", "name": "Birch Bungalow", "address": "36 Demo Birch Lane, Toronto"}
+  ],
+  "units": [
+    {"id": "AP-401", "site_id": "S-04", "type": "Washer", "location": "Basement"},
+    {"id": "AP-402", "site_id": "S-04", "type": "Washer", "location": "Upstairs"},
+    {"id": "ARCH-501", "site_id": "ARCH-05", "type": "Washer", "location": "Laundry room"},
+    {"id": "ARCH-601", "site_id": "ARCH-06", "type": "Washer", "location": "Main floor"},
+    {"id": "AP-301", "site_id": "S-03", "type": "Refrigerator", "location": "Kitchen"}
+  ],
+  "observations": [
+    {"id": "OBS-401A", "unit_id": "AP-401", "model": "DEMO-B400", "kind": "model_label", "source_id": "NOTE-01", "observed_on": "2026-12-03", "excerpt": "The basement washer label reads DEMO-B400."},
+    {"id": "OBS-402A", "unit_id": "AP-402", "model": null, "kind": "occupant_report", "source_id": "NOTE-02", "observed_on": "2026-12-03", "excerpt": "The resident identified a separate upstairs washer. The report contains no model number."},
+    {"id": "OBS-501A", "unit_id": "ARCH-501", "model": "DEMO-B400", "kind": "model_label", "source_id": "ARCH-LABEL-51", "observed_on": "2026-10-08", "excerpt": "Laundry-room washer nameplate photo shows DEMO-B400."},
+    {"id": "OBS-501B", "unit_id": "ARCH-501", "model": "DEMO-B400", "kind": "service_record", "source_id": "ARCH-VISIT-53", "observed_on": "2026-11-11", "excerpt": "Return visit verified the same DEMO-B400 label on the same laundry-room washer."},
+    {"id": "OBS-601A", "unit_id": "ARCH-601", "model": "DEMO-C210", "kind": "model_label", "source_id": "ARCH-LABEL-61", "observed_on": "2026-11-20", "excerpt": "Technician read DEMO-C210 on the main-floor washer."},
+    {"id": "OBS-301A", "unit_id": "AP-301", "model": null, "kind": "occupant_report", "source_id": "NOTE-03", "observed_on": "2026-12-10", "excerpt": "The intake follow-up records an access question. The refrigerator model is still missing."}
+  ]
+}

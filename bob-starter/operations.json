@@ -50,6 +50,7 @@
   ],
   "agents": [
     {"id":"AGENT-INTAKE","name":"Repair Intake Agent","provider":"In-house","scope":"Read service history and prepare a work-order draft for review."},
+    {"id":"AGENT-REGIONAL","name":"Regional Equipment Model Agent","provider":"In-house","scope":"Read this company's regional equipment observations and cite model evidence for a selected unit."},
     {"id":"AGENT-OFFERS","name":"Sample Offer Reader","provider":"Third-party demo","scope":"Read sample product labels and supplier offers only."}
   ],
   "subscription_concept": {"cadence": "Monthly", "status": "Unpriced concept", "description": "A monthly workspace subscription could include the in-house agent collection. Pricing and billing are outside this rehearsal."}
