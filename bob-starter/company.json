@@ -2,74 +2,74 @@
   "synthetic": true,
   "company": {
     "id": "COMP-01",
-    "name": "枫叶保洁",
+    "name": "Maple Leaf Cleaning",
     "timezone": "America/Toronto",
     "demo_date": "2026-12-10"
   },
   "customers": [
-    {"id": "C-01", "name": "北岸办公"},
-    {"id": "C-02", "name": "枫桥商店"},
-    {"id": "C-03", "name": "河畔诊所"}
+    {"id": "C-01", "name": "North Shore Offices"},
+    {"id": "C-02", "name": "Maple Bridge Retail"},
+    {"id": "C-03", "name": "Riverside Clinic"}
   ],
   "sites": [
     {
       "id": "S-01",
       "customer_id": "C-01",
-      "name": "北岸办公室",
-      "areas": ["前台", "办公室"],
+      "name": "North Shore Office",
+      "areas": ["reception area", "offices"],
       "usual_access_time": "08:00"
     },
     {
       "id": "S-02",
       "customer_id": "C-01",
-      "name": "北岸培训室",
-      "areas": ["培训室", "茶水间"],
+      "name": "North Shore Training Room",
+      "areas": ["training room", "break room"],
       "usual_access_time": "15:00"
     },
     {
       "id": "S-03",
       "customer_id": "C-02",
-      "name": "枫桥门店",
-      "areas": ["店面", "后场"],
+      "name": "Maple Bridge Store",
+      "areas": ["sales floor", "back room"],
       "usual_access_time": "17:00"
     },
     {
       "id": "S-04",
       "customer_id": "C-03",
-      "name": "河畔诊所",
-      "areas": ["大厅", "走廊", "会议室"],
+      "name": "Riverside Clinic",
+      "areas": ["lobby", "hallway", "meeting room"],
       "usual_access_time": "18:00",
       "agreement_source_id": "NOTE-02"
     }
   ],
   "crews": [
-    {"id": "CREW-01", "name": "蓝队"},
-    {"id": "CREW-02", "name": "绿队"}
+    {"id": "CREW-01", "name": "Blue Crew"},
+    {"id": "CREW-02", "name": "Green Crew"}
   ],
   "workflows": [
     {
       "id": "ONBOARD-v1",
-      "name": "客户建档",
+      "name": "Customer onboarding",
       "steps": [
-        {"action": "核实客户、服务地点和长期约定", "role": "接单员"},
-        {"action": "确认并保存档案", "role": "老板"}
+        {"action": "Verify the customer, service site and standing agreement", "role": "Intake coordinator"},
+        {"action": "Confirm and save the customer profile", "role": "Owner"}
       ]
     },
     {
       "id": "VISIT-v1",
-      "name": "服务交付",
+      "name": "Service delivery",
       "steps": [
-        {"action": "确认本次服务需求并建单", "role": "接单员"},
-        {"action": "分配班组", "role": "接单员"},
-        {"action": "现场执行并回填", "role": "班组"}
+        {"action": "Confirm the visit requirements and create a work order", "role": "Intake coordinator"},
+        {"action": "Assign a crew", "role": "Intake coordinator"},
+        {"action": "Complete the visit and record the outcome", "role": "Crew"}
       ]
     },
     {
       "id": "FOLLOWUP-v1",
-      "name": "完工跟进",
+      "name": "Post-visit follow-up",
       "steps": [
-        {"action": "查看现场记录和客户反馈", "role": "老板"},
-        {"action": "核实经验并更新团队提醒", "role": "老板"}
+        {"action": "Review the crew notes and customer feedback", "role": "Owner"},
+        {"action": "Verify the lesson and update the team reminder", "role": "Owner"}
       ]
     }
   ],
@@ -119,14 +119,14 @@
     {
       "id": "NOTE-01",
       "work_order_id": "WO-004",
-      "author_role": "班组",
-      "text": "本次走侧门。诊所前台说每周值班人员不同，请出发前向当班前台确认入口。"
+      "author_role": "Crew",
+      "text": "We used the side entrance for this visit. The clinic receptionist said the front desk staff change each week. Before heading out, ask the receptionist on duty which entrance to use."
     },
     {
       "id": "NOTE-02",
       "site_id": "S-04",
-      "author_role": "接单员",
-      "text": "长期服务约定：大厅、走廊、会议室每周清洁一次。通常进场时间是晚上六点。"
+      "author_role": "Intake coordinator",
+      "text": "The standing agreement covers weekly cleaning of the lobby, hallway and meeting room. The usual access time is 6 p.m."
     }
   ],
   "knowledge_entries": [
@@ -136,8 +136,8 @@
       "workflow_id": "VISIT-v1",
       "source_id": "NOTE-01",
       "status": "approved",
-      "approved_by_role": "老板",
-      "text": "去河畔诊所服务前，先向当班前台确认从哪个入口进场。"
+      "approved_by_role": "Owner",
+      "text": "Before heading to Riverside Clinic, ask the receptionist on duty which entrance to use."
     }
   ]
 }

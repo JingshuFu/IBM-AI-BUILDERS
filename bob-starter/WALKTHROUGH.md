@@ -1,32 +1,36 @@
-# 第一版工作台草图与验收
+# Dashboard sketch and acceptance walkthrough
 
-这是一家模拟保洁公司的业务。演示日固定为多伦多时间 2026 年 12 月 10 日。老板先看到整家公司的情况，再切到接单员视图处理一条客户消息。
+The demo uses a fictional cleaning company in Toronto on December 10, 2026. Start in the owner's company-wide view, then switch to the intake coordinator to process an incoming request.
 
-## 首页草图
+## Opening screen
 
 ```text
-枫叶保洁                         12 月 10 日 · 老板视图 ▾
+Maple Leaf Cleaning                              Dec 10 · Owner view ▾
 
-首页        客户档案        公司流程        公司知识库
+Home         Customer profiles        Company workflows       Knowledge base
 
-今日服务  3              待派工单  1          今日完工  1
+Today's visits  3        Unassigned work orders  1        Completed today  1
 
-团队日程                          需要处理
-蓝队   08:00  北岸办公室  已完工    河畔诊所   有一条新消息，打开复核
-绿队   15:00  北岸培训室  已排班    枫桥门店   有一张已确认工单待派
+Crew schedule
+08:00  Blue Crew    North Shore Office           Completed
+15:00  Green Crew   North Shore Training Room    Scheduled
+
+Needs attention
+Riverside Clinic      Review incoming message
+Maple Bridge Store    Assign a crew
 ```
 
-“今日服务”按服务日期统计所有已确认工单，“待派工单”列出已确认但尚未分配的工单，“今日完工”按当地完工日期统计。每个数字均按不同工单编号计数。未复核的消息显示在“需要处理”。客户档案可以点到服务地点和长期约定，公司流程可以看到步骤和岗位，公司知识库可以看到已批准的提醒及来源。
+**Today's visits** counts confirmed orders with today's service date. **Unassigned work orders** lists confirmed orders awaiting a crew. **Completed today** counts orders by their local completion date. Each total counts distinct order IDs. Unreviewed messages appear under **Needs attention**. Open a customer profile to see its sites and agreements, a workflow to see its steps and roles, or a knowledge entry to see its approved guidance and source.
 
-## 手动走一遍
+## Walk through a booking
 
-| 操作 | 预期看到什么 |
+| Action | Expected result |
 | --- | --- |
-| 用空数据库启动，打开首页 | 共有 4 张背景工单。3 张服务日期是演示日，1 张待派，1 张当天完工。另有 1 条客户消息待处理。 |
-| 打开河畔诊所的消息 | 客户通常 18:00 进场。原话只说明会议室 19:00 才空出来，整个场地本次几点开工仍待确认。 |
-| 生成并核对草稿 | 真实模型可以用不同措辞追问其他区域能否照常进场。核对建议是否链接到原句、是否保留了不确定的字段。草稿阶段首页计数保持原值。没有配置模型时验收手动录入路径，并记录模型路径待测。 |
-| 扮演客户，补充答复 | 手动输入“这次请全组晚上七点一起进场，下周还是六点。”接单员把本次确认时间设为 19:00，确认保存。 |
-| 回到首页，切到接单员视图 | 现在有 5 张工单。今日服务从 3 变为 4，待派从 1 变为 2，今日完工仍为 1。两种视图显示同一个新工单编号，班组可以稍后分配。 |
-| 打开工单与地点档案，刷新并重启 | 新工单保留本次 19:00、原始消息、补充答复和流程版本。地点档案仍是通常 18:00。再次处理同一条消息时能找到原单，计数保持不变。 |
+| Start with an empty database and open the dashboard. | There are four existing work orders. Three have today's service date, one awaits assignment, and one was completed today. One customer message is waiting for review. |
+| Open the message from Riverside Clinic. | The site agreement gives the usual access time as 6 p.m. The message says the meeting room becomes available at 7 p.m. Access to the lobby and hallway still needs confirmation for this visit. |
+| Generate and review a draft. | Check that the model cites the relevant sentence and asks whether work can start elsewhere at the usual time. Equivalent wording is fine. Dashboard counts stay the same while the draft is open. If the model is unavailable, test **Manual entry** and record the live-model check as pending. |
+| Enter the customer's clarification. | Type “Please have the whole crew start at 7 p.m. this time. Next week, 6 p.m. as usual.” As the coordinator, set the confirmed time for this visit to 19:00 and save the order. |
+| Return to the dashboard and switch roles. | There are now five work orders. **Today's visits** rises from 3 to 4, **Unassigned work orders** rises from 1 to 2, and **Completed today** stays at 1. Both roles see the same new order ID. The crew can be assigned later. |
+| Open the new order and the site profile, refresh, and restart. | The order retains the 19:00 confirmation, the source message, the reply, and the workflow version. The site's usual access time remains 18:00. Confirming the same message again returns the existing order and leaves the counts unchanged. |
 
-这组数字是验收预期。运行原型后，再记录实际结果和画面。
+These are expected results. Record observations and screenshots after running the prototype.

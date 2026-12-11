@@ -1,11 +1,20 @@
-我还没有开始开发。请在当前 IBM-AI-BUILDERS 仓库中，作为主要开发工具帮我实现第一个可运行的本地原型。先读 README.md 的“公司 Dashboard 全景”，再读 bob-starter/WALKTHROUGH.md。请直接实现、启动并验证，最后给我复现步骤和实际测试结果。
+# Build the first local prototype
 
-我要帮助服务型公司的老板从第一单开始积累自己的客户数据、定制工作流程，并把日常工作交给员工。第一屏请展示整家公司的工作台，包括今日服务、待派工单、今日完工、班组日程，以及客户档案、公司流程和知识库入口。用办公室保洁作为本轮的模拟业务。客户、流程和已有经验可以先做成有真实内容的只读视图。本轮要跑通的操作是从原始客户消息到人工确认，再到 Dashboard 和接单员视图出现同一张待派工单。
+Bob, act as the primary development tool for this project. Build, start, and verify the prototype in the current IBM-AI-BUILDERS repository. Work in English throughout. Use English for your replies, the interface, model instructions and outputs, sample data, code comments, setup instructions, and test reports. Read [The company dashboard](../README.md#the-company-dashboard) for context and [the walkthrough](WALKTHROUGH.md) for the first milestone.
 
-用 Python、Streamlit、SQLite 和 Pydantic。首次启动从 bob-starter/company.json 初始化业务记录，从 bob-starter/inbox.json 载入待处理的原始消息。以数据里的本地日期和时区演示。首页数字按数据库记录计算，点击能看到对应明细。刷新或重启保留改动。老板和接单员可以用视图切换体验各自的页面。
+## The product
 
-把 AI 接单做成可以操作的复核页面。运行时模型读取当前消息、发件客户及地点的已确认资料，返回建议字段、对应原文、适用范围和待澄清问题，用 Pydantic 校验。允许接单员录入客户的补充答复、编辑草稿、确认保存。确认后的工单关联客户、地点、有效流程版本和来源消息，同时保留原建议、补充答复和人工决定。同一来源重复确认只生成一单。本次服务的变更保存在工单上。
+Help a service-business founder keep useful customer records from the first booking, define how the company works, and hand jobs to a team. Use a fictional office-cleaning business for the demo. Open on a company-wide dashboard with **Today's visits**, **Unassigned work orders**, **Completed today**, and the crew schedule. Give the owner access to customer profiles, company workflows, and the knowledge base. Those three views can be read-only and should display the supplied records.
 
-沿用项目已配置的模型服务。如果尚未配置，保留可由环境变量配置的模型调用入口，并给出配置示例。无密钥或调用失败时，显示“手动录入”，让用户仍能走完流程。AI 草稿只在真实模型调用成功后显示。验收文档中的补充答复和预期结果只供人测试，应用运行时仅加载两份 JSON 作为样例输入。
+## The first working task
 
-请交付可启动的代码、依赖清单、启动命令，以及覆盖首次导入、重复确认和重启后数据保留的验证。按 WALKTHROUGH.md 核对首页前后数字、客户长期约定及新工单的字段归属。最后说明哪些步骤实测通过、模型调用是否实测，以及我可以截取哪个画面展示 Bob 协助完成的功能。
+Let an intake coordinator open a customer message, review an AI draft, ask for clarification, and confirm a work order. When the coordinator saves it, the owner and coordinator should see the same new order ID in their unassigned queues.
+
+- Use Python, Streamlit, SQLite, and Pydantic. On first launch, seed the company records from [company.json](company.json) and load pending messages from [inbox.json](inbox.json). Use the supplied demo date and time zone. Derive dashboard counts from saved orders and open the matching records when a user selects a count. Add an owner/coordinator view switch and preserve changes across refreshes and restarts.
+- Give the runtime model the current message and the confirmed customer and site details. Ask it to propose fields, quote the supporting text, identify what each value applies to, and flag open questions. Validate its output with Pydantic. If a customer gives an access time for one room, keep the overall visit time open until the coordinator clarifies it.
+- Let the coordinator enter the customer's reply, edit the draft, and confirm it. Link the order to its customer, site, workflow version, and source message. Keep the AI suggestion, the clarification, and the review decision. Store one-time changes on the visit. Confirming the same message again must return the existing order.
+- Reuse any configured model provider. If setup is needed, make it configurable through environment variables and provide a configuration example. Display **Manual entry** when credentials are missing or a model call fails, and keep the workflow usable. Display an AI draft only after a successful model call. Load sample inputs from the two JSON files. The reply and expected results in the walkthrough are for the tester to enter and check.
+
+## Delivery and verification
+
+Provide runnable code, a dependency list, and the exact commands to start the application. Verify first-time import, repeat confirmation, and persistence after restart. Use the walkthrough to check the dashboard counts and the difference between this visit's confirmed time and the site's usual time. Report what actually passed, whether you tested a live model call, and which screen best shows a feature you helped implement.
