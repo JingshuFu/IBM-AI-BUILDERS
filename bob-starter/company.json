@@ -2,74 +2,86 @@
   "synthetic": true,
   "company": {
     "id": "COMP-01",
-    "name": "Maple Leaf Cleaning",
+    "name": "Maple Leaf Appliance Repair",
+    "founder_note": "I used to handle every call and visit. Now Jamie has joined, and I want us both to see who owns each job and what still needs a call back.",
+    "pinned_modules": ["technician_calendar"],
     "timezone": "America/Toronto",
-    "demo_date": "2026-12-10"
+    "demo_date": "2026-12-10",
+    "default_assessment_minutes": 60
   },
   "customers": [
-    {"id": "C-01", "name": "North Shore Offices"},
-    {"id": "C-02", "name": "Maple Bridge Retail"},
-    {"id": "C-03", "name": "Riverside Clinic"}
+    {"id": "C-01", "name": "Avery Chen"},
+    {"id": "C-02", "name": "Jordan Bell"},
+    {"id": "C-03", "name": "Sam Patel"}
   ],
   "sites": [
+    {"id": "S-01", "customer_id": "C-01", "name": "Willow House", "service_address": "10 Demo Willow Lane, Toronto"},
+    {"id": "S-02", "customer_id": "C-01", "name": "Ash Townhouse", "service_address": "24 Demo Ash Lane, Toronto"},
+    {"id": "S-03", "customer_id": "C-02", "name": "Birch Bungalow", "service_address": "36 Demo Birch Lane, Toronto"},
+    {"id": "S-04", "customer_id": "C-03", "name": "Cedar Duplex", "service_address": "48 Demo Cedar Lane, Toronto"}
+  ],
+  "appliances": [
+    {"id": "AP-101", "site_id": "S-01", "type": "Dishwasher", "location": "Kitchen", "model": null},
+    {"id": "AP-201", "site_id": "S-02", "type": "Dryer", "location": "Laundry room", "model": null},
+    {"id": "AP-301", "site_id": "S-03", "type": "Refrigerator", "location": "Kitchen", "model": null},
     {
-      "id": "S-01",
-      "customer_id": "C-01",
-      "name": "North Shore Office",
-      "areas": ["reception area", "offices"],
-      "usual_access_time": "08:00"
+      "id": "AP-401",
+      "site_id": "S-04",
+      "type": "Washer",
+      "location": "Basement",
+      "model": "DEMO-B400",
+      "model_source_id": "NOTE-01"
     },
     {
-      "id": "S-02",
-      "customer_id": "C-01",
-      "name": "North Shore Training Room",
-      "areas": ["training room", "break room"],
-      "usual_access_time": "15:00"
-    },
-    {
-      "id": "S-03",
-      "customer_id": "C-02",
-      "name": "Maple Bridge Store",
-      "areas": ["sales floor", "back room"],
-      "usual_access_time": "17:00"
-    },
-    {
-      "id": "S-04",
-      "customer_id": "C-03",
-      "name": "Riverside Clinic",
-      "areas": ["lobby", "hallway", "meeting room"],
-      "usual_access_time": "18:00",
-      "agreement_source_id": "NOTE-02"
+      "id": "AP-402",
+      "site_id": "S-04",
+      "type": "Washer",
+      "location": "Upstairs",
+      "model": null,
+      "location_source_id": "NOTE-02"
     }
   ],
-  "crews": [
-    {"id": "CREW-01", "name": "Blue Crew"},
-    {"id": "CREW-02", "name": "Green Crew"}
+  "technicians": [
+    {"id": "TECH-01", "name": "Alex Morgan", "role": "Owner-technician"},
+    {"id": "TECH-02", "name": "Jamie Lee", "role": "Apprentice"}
+  ],
+  "shifts": [
+    {"technician_id": "TECH-01", "date": "2026-12-10", "start": "08:00", "end": "14:00"},
+    {"technician_id": "TECH-02", "date": "2026-12-10", "start": "12:00", "end": "18:00"}
+  ],
+  "travel_estimates": [
+    {
+      "from_site_id": "S-02",
+      "to_site_id": "S-04",
+      "minutes": 20,
+      "source": "Synthetic travel estimate for this demo"
+    }
   ],
   "workflows": [
     {
       "id": "ONBOARD-v1",
-      "name": "Customer onboarding",
+      "name": "Household and equipment intake",
       "steps": [
-        {"action": "Verify the customer, service site and standing agreement", "role": "Intake coordinator"},
-        {"action": "Confirm and save the customer profile", "role": "Owner"}
+        {"action": "Verify the household and service address", "role": "Intake coordinator"},
+        {"action": "Record each appliance and the source of its model number", "role": "Intake coordinator"}
       ]
     },
     {
       "id": "VISIT-v1",
-      "name": "Service delivery",
+      "name": "Repair visit",
+      "confirmation_rules": [],
       "steps": [
-        {"action": "Confirm the visit requirements and create a work order", "role": "Intake coordinator"},
-        {"action": "Assign a crew", "role": "Intake coordinator"},
-        {"action": "Complete the visit and record the outcome", "role": "Crew"}
+        {"action": "Record the reported symptom and confirm which appliance needs service", "role": "Intake coordinator"},
+        {"action": "Check customer availability, technician availability and travel time before assigning the visit", "role": "Owner-technician"},
+        {"action": "Record time on site, materials used, outcome and any follow-up on the same work order", "role": "Assigned technician"}
       ]
     },
     {
       "id": "FOLLOWUP-v1",
       "name": "Post-visit follow-up",
       "steps": [
-        {"action": "Review the crew notes and customer feedback", "role": "Owner"},
-        {"action": "Verify the lesson and update the team reminder", "role": "Owner"}
+        {"action": "Review the field note and arrange any return visit", "role": "Owner-technician"},
+        {"action": "Approve a useful intake or visit reminder and link its source", "role": "Owner-technician"}
       ]
     }
   ],
@@ -77,56 +89,88 @@
     {
       "id": "WO-001",
       "site_id": "S-01",
+      "appliance_id": "AP-101",
       "workflow_id": "VISIT-v1",
+      "reported_symptom": "Dishwasher leaves water on the kitchen floor.",
       "service_date": "2026-12-10",
       "scheduled_start": "08:00",
-      "crew_id": "CREW-01",
+      "scheduled_end": "09:15",
+      "technician_id": "TECH-01",
       "status": "completed",
       "completed_at": "2026-12-10T09:15:00-05:00"
     },
     {
       "id": "WO-002",
       "site_id": "S-02",
+      "appliance_id": "AP-201",
       "workflow_id": "VISIT-v1",
+      "reported_symptom": "Dryer stops before the cycle ends.",
       "service_date": "2026-12-10",
-      "scheduled_start": "15:00",
-      "crew_id": "CREW-02",
+      "scheduled_start": "13:00",
+      "scheduled_end": "14:30",
+      "technician_id": "TECH-02",
       "status": "scheduled",
       "completed_at": null
     },
     {
       "id": "WO-003",
       "site_id": "S-03",
+      "appliance_id": "AP-301",
       "workflow_id": "VISIT-v1",
+      "reported_symptom": "Refrigerator makes an intermittent rattling sound.",
       "service_date": "2026-12-10",
       "scheduled_start": null,
-      "crew_id": null,
+      "scheduled_end": null,
+      "technician_id": null,
       "status": "unassigned",
       "completed_at": null
     },
     {
       "id": "WO-004",
       "site_id": "S-04",
+      "appliance_id": "AP-401",
       "workflow_id": "VISIT-v1",
+      "reported_symptom": "Basement washer leaks during a cycle.",
       "service_date": "2026-12-03",
-      "scheduled_start": "18:00",
-      "crew_id": "CREW-01",
+      "scheduled_start": "10:00",
+      "scheduled_end": "11:00",
+      "technician_id": "TECH-01",
       "status": "completed",
-      "completed_at": "2026-12-03T19:30:00-05:00"
+      "completed_at": "2026-12-03T11:00:00-05:00",
+      "actual_minutes": 60,
+      "materials_used": [{"item": "Hose clamp", "quantity": 1}],
+      "outcome": "No leak observed during the test cycle.",
+      "field_note_id": "NOTE-01"
+    }
+  ],
+  "follow_ups": [
+    {
+      "id": "FU-001",
+      "work_order_id": "WO-003",
+      "owner_technician_id": "TECH-01",
+      "status": "open",
+      "task": "Call the household to confirm when a technician can enter Birch Bungalow.",
+      "source_note_id": "NOTE-03"
     }
   ],
   "source_notes": [
     {
       "id": "NOTE-01",
       "work_order_id": "WO-004",
-      "author_role": "Crew",
-      "text": "We used the side entrance for this visit. The clinic receptionist said the front desk staff change each week. Before heading out, ask the receptionist on duty which entrance to use."
+      "author_technician_id": "TECH-01",
+      "text": "The caller originally said 'the washer'. At the door Sam showed me the basement unit. Its label reads DEMO-B400. Used one hose clamp and observed no leak during the test cycle. The upstairs washer was not serviced on this visit."
     },
     {
       "id": "NOTE-02",
       "site_id": "S-04",
-      "author_role": "Intake coordinator",
-      "text": "The standing agreement covers weekly cleaning of the lobby, hallway and meeting room. The usual access time is 6 p.m."
+      "author_role": "Customer",
+      "text": "We have two washers at Cedar Duplex: one in the basement and one upstairs."
+    },
+    {
+      "id": "NOTE-03",
+      "work_order_id": "WO-003",
+      "author_technician_id": "TECH-01",
+      "text": "Jordan requested a call back to confirm an access window before we assign the refrigerator visit."
     }
   ],
   "knowledge_entries": [
@@ -136,8 +180,8 @@
       "workflow_id": "VISIT-v1",
       "source_id": "NOTE-01",
       "status": "approved",
-      "approved_by_role": "Owner",
-      "text": "Before heading to Riverside Clinic, ask the receptionist on duty which entrance to use."
+      "approved_by_technician_id": "TECH-01",
+      "text": "When a resident at Cedar Duplex calls about a washer, confirm the floor before looking up its model or previous work."
     }
   ]
 }
