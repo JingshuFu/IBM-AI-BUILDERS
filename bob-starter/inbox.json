@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "messages": [
+    {
+      "source_id": "MSG-101",
+      "channel": "短信",
+      "customer_id": "C-03",
+      "site_id": "S-04",
+      "received_at": "2026-12-10T10:20:00-05:00",
+      "text": "麻烦安排今天的保洁，还是大厅、走廊和会议室。今天会议室晚上七点才空出来。"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "synthetic": true,
+  "company": {
+    "id": "COMP-01",
+    "name": "枫叶保洁",
+    "timezone": "America/Toronto",
+    "demo_date": "2026-12-10"
+  },
+  "customers": [
+    {"id": "C-01", "name": "北岸办公"},
+    {"id": "C-02", "name": "枫桥商店"},
+    {"id": "C-03", "name": "河畔诊所"}
+  ],
+  "sites": [
+    {
+      "id": "S-01",
+      "customer_id": "C-01",
+      "name": "北岸办公室",
+      "areas": ["前台", "办公室"],
+      "usual_access_time": "08:00"
+    },
+    {
+      "id": "S-02",
+      "customer_id": "C-01",
+      "name": "北岸培训室",
+      "areas": ["培训室", "茶水间"],
+      "usual_access_time": "15:00"
+    },
+    {
+      "id": "S-03",
+      "customer_id": "C-02",
+      "name": "枫桥门店",
+      "areas": ["店面", "后场"],
+      "usual_access_time": "17:00"
+    },
+    {
+      "id": "S-04",
+      "customer_id": "C-03",
+      "name": "河畔诊所",
+      "areas": ["大厅", "走廊", "会议室"],
+      "usual_access_time": "18:00",
+      "agreement_source_id": "NOTE-02"
+    }
+  ],
+  "crews": [
+    {"id": "CREW-01", "name": "蓝队"},
+    {"id": "CREW-02", "name": "绿队"}
+  ],
+  "workflows": [
+    {
+      "id": "ONBOARD-v1",
+      "name": "客户建档",
+      "steps": [
+        {"action": "核实客户、服务地点和长期约定", "role": "接单员"},
+        {"action": "确认并保存档案", "role": "老板"}
+      ]
+    },
+    {
+      "id": "VISIT-v1",
+      "name": "服务交付",
+      "steps": [
+        {"action": "确认本次服务需求并建单", "role": "接单员"},
+        {"action": "分配班组", "role": "接单员"},
+        {"action": "现场执行并回填", "role": "班组"}
+      ]
+    },
+    {
+      "id": "FOLLOWUP-v1",
+      "name": "完工跟进",
+      "steps": [
+        {"action": "查看现场记录和客户反馈", "role": "老板"},
+        {"action": "核实经验并更新团队提醒", "role": "老板"}
+      ]
+    }
+  ],
+  "work_orders": [
+    {
+      "id": "WO-001",
+      "site_id": "S-01",
+      "workflow_id": "VISIT-v1",
+      "service_date": "2026-12-10",
+      "scheduled_start": "08:00",
+      "crew_id": "CREW-01",
+      "status": "completed",
+      "completed_at": "2026-12-10T09:15:00-05:00"
+    },
+    {
+      "id": "WO-002",
+      "site_id": "S-02",
+      "workflow_id": "VISIT-v1",
+      "service_date": "2026-12-10",
+      "scheduled_start": "15:00",
+      "crew_id": "CREW-02",
+      "status": "scheduled",
+      "completed_at": null
+    },
+    {
+      "id": "WO-003",
+      "site_id": "S-03",
+      "workflow_id": "VISIT-v1",
+      "service_date": "2026-12-10",
+      "scheduled_start": null,
+      "crew_id": null,
+      "status": "unassigned",
+      "completed_at": null
+    },
+    {
+      "id": "WO-004",
+      "site_id": "S-04",
+      "workflow_id": "VISIT-v1",
+      "service_date": "2026-12-03",
+      "scheduled_start": "18:00",
+      "crew_id": "CREW-01",
+      "status": "completed",
+      "completed_at": "2026-12-03T19:30:00-05:00"
+    }
+  ],
+  "source_notes": [
+    {
+      "id": "NOTE-01",
+      "work_order_id": "WO-004",
+      "author_role": "班组",
+      "text": "本次走侧门。诊所前台说每周值班人员不同，请出发前向当班前台确认入口。"
+    },
+    {
+      "id": "NOTE-02",
+      "site_id": "S-04",
+      "author_role": "接单员",
+      "text": "长期服务约定：大厅、走廊、会议室每周清洁一次。通常进场时间是晚上六点。"
+    }
+  ],
+  "knowledge_entries": [
+    {
+      "id": "KB-01",
+      "site_id": "S-04",
+      "workflow_id": "VISIT-v1",
+      "source_id": "NOTE-01",
+      "status": "approved",
+      "approved_by_role": "老板",
+      "text": "去河畔诊所服务前，先向当班前台确认从哪个入口进场。"
+    }
+  ]
+}
