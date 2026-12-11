@@ -8,6 +8,7 @@ import uuid
 from urllib import parse, request as urlrequest
 
 import streamlit as st
+from db import workspace_today
 from pydantic import BaseModel, Field, ValidationError
 
 
@@ -219,10 +220,7 @@ def _run_intake(conn, workspace_id, msg_info):
     state = st.session_state[state_key]
 
     # Check for existing confirmed order (idempotency)
-    existing_order = conn.execute(
-        "SELECT * FROM work_orders WHERE workspace_id=? AND source_message_id=?",
-        (workspace_id, source_id),
-    ).fetchone()
+    existing_order = find_source_order(conn, workspace_id, source_id)
     if existing_order:
         st.success(
             f"✅ Order already confirmed: `{existing_order['id']}` · {existing_order['status']}"
@@ -567,9 +565,9 @@ def _build_draft(
 
     # Fix #4: extract date and access time
     ws_row = conn.execute(
-        "SELECT demo_date FROM workspaces WHERE id=?", (workspace_id,)
+        "SELECT demo_date, timezone FROM workspaces WHERE id=?", (workspace_id,)
     ).fetchone()
-    demo_date = ws_row["demo_date"] if ws_row else None
+    demo_date = workspace_today(ws_row).isoformat()
     requested_date, earliest_access = _extract_date_access(text, demo_date)
 
     missing: list[str] = []
@@ -728,9 +726,9 @@ def _apply_clarification(
 
     # Fix #6: extract date and time from clarification reply too
     ws_row = conn.execute(
-        "SELECT demo_date FROM workspaces WHERE id=?", (workspace_id,)
+        "SELECT demo_date, timezone FROM workspaces WHERE id=?", (workspace_id,)
     ).fetchone()
-    demo_date = ws_row["demo_date"] if ws_row else None
+    demo_date = workspace_today(ws_row).isoformat()
     new_date, new_access = _extract_date_access(text, demo_date)
     if new_date and not requested_date:
         requested_date = new_date
@@ -862,6 +860,17 @@ def _show_order_details(conn, workspace_id, order):
 # Order confirmation
 # ---------------------------------------------------------------------------
 
+def find_source_order(conn, workspace_id, source_id):
+    """SMS and its staged call transcript represent the same sample service request."""
+    sources = ("MSG-101", "CALL-101") if (
+        workspace_id == "COMP-01" and source_id in {"MSG-101", "CALL-101"}
+    ) else (source_id, source_id)
+    return conn.execute(
+        "SELECT * FROM work_orders WHERE workspace_id=? AND source_message_id IN (?,?) "
+        "ORDER BY reviewed_at, id LIMIT 1", (workspace_id, *sources),
+    ).fetchone()
+
+
 def _confirm_order(
     conn,
     workspace_id,
@@ -873,22 +882,28 @@ def _confirm_order(
     ap_id,
     site_id,
     draft: IntakeDraft,
+    *,
+    commit=True,
+    service_date_override=None,
 ):
-    # Idempotency
-    existing = conn.execute(
-        "SELECT id FROM work_orders WHERE workspace_id=? AND source_message_id=?",
-        (workspace_id, source_id),
-    ).fetchone()
+    if not conn.in_transaction:
+        conn.execute("BEGIN IMMEDIATE")
+    existing = find_source_order(conn, workspace_id, source_id)
     if existing:
+        if commit:
+            conn.commit()
         return existing["id"]
+    if workspace_id == "COMP-01" and source_id == "CALL-101":
+        source_id = "MSG-101"
 
     order_id = f"WO-{uuid.uuid4().hex[:6].upper()}"
 
-    visit_v2 = conn.execute(
-        "SELECT * FROM workflows WHERE id='VISIT-v2' AND workspace_id=?",
+    latest_visit = conn.execute(
+        "SELECT id, confirmation_rules FROM workflows WHERE workspace_id=? "
+        "AND id GLOB 'VISIT-v[0-9]*' ORDER BY CAST(SUBSTR(id,8) AS INTEGER) DESC LIMIT 1",
         (workspace_id,),
     ).fetchone()
-    workflow_id = "VISIT-v2" if visit_v2 else "VISIT-v1"
+    workflow_id = latest_visit["id"] if latest_visit else "VISIT-v1"
 
     # Use workspace demo_date as the service_date so dashboard counts are correct;
     # fall back to req_date if the workspace has no demo_date.
@@ -925,7 +940,7 @@ def _confirm_order(
             ap_id,
             workflow_id,
             symptom,
-            service_date,
+            service_date_override or service_date,
             "unassigned",
             source_id,
             access or draft.earliest_access,
@@ -933,46 +948,43 @@ def _confirm_order(
         ),
     )
 
-    # Create photo follow-up if VISIT-v2 and model still unknown
-    if workflow_id == "VISIT-v2" and draft.model_photo_pending:
-        rules_row = conn.execute(
-            "SELECT confirmation_rules FROM workflows WHERE id='VISIT-v2' AND workspace_id=?",
-            (workspace_id,),
-        ).fetchone()
-        if rules_row:
-            rules = json.loads(rules_row["confirmation_rules"] or "[]")
-            for rule in rules:
-                if (
-                    rule.get("trigger") == "order_confirmation"
-                    and rule.get("action") == "create_follow_up"
-                ):
-                    owner_id = rule.get("owner_technician_id")
-                    existing_fu = conn.execute(
-                        "SELECT id FROM follow_ups "
-                        "WHERE work_order_id=? AND workspace_id=? "
-                        "AND task LIKE '%model-label%'",
-                        (order_id, workspace_id),
-                    ).fetchone()
-                    if not existing_fu and owner_id:
-                        fu_id = f"FU-{uuid.uuid4().hex[:6].upper()}"
-                        conn.execute(
-                            """INSERT INTO follow_ups
-                            (id,workspace_id,work_order_id,owner_technician_id,
-                            status,task,step_id)
-                            VALUES(?,?,?,?,'open',?,?)""",
-                            (
-                                fu_id,
-                                workspace_id,
-                                order_id,
-                                owner_id,
-                                rule.get(
-                                    "task",
-                                    "Obtain a readable model-label photo for the appliance.",
-                                ),
-                                "order_confirmation",
+    # Apply the rule stored on the version bound to this visit.
+    if draft.model_photo_pending and latest_visit:
+        rules = json.loads(latest_visit["confirmation_rules"] or "[]")
+        for rule in rules:
+            if (
+                rule.get("trigger") == "order_confirmation"
+                and rule.get("action") == "create_follow_up"
+                and rule.get("condition") == "appliance_model is null"
+            ):
+                owner_id = rule.get("owner_technician_id")
+                existing_fu = conn.execute(
+                    "SELECT id FROM follow_ups "
+                    "WHERE work_order_id=? AND workspace_id=? "
+                    "AND task LIKE '%model-label%'",
+                    (order_id, workspace_id),
+                ).fetchone()
+                if not existing_fu and owner_id:
+                    fu_id = f"FU-{uuid.uuid4().hex[:6].upper()}"
+                    conn.execute(
+                        """INSERT INTO follow_ups
+                        (id,workspace_id,work_order_id,owner_technician_id,
+                        status,task,step_id)
+                        VALUES(?,?,?,?,'open',?,?)""",
+                        (
+                            fu_id,
+                            workspace_id,
+                            order_id,
+                            owner_id,
+                            rule.get(
+                                "task",
+                                "Obtain a readable model-label photo for the appliance.",
                             ),
-                        )
-    conn.commit()
+                            "order_confirmation",
+                        ),
+                    )
+    if commit:
+        conn.commit()
     return order_id
 
 

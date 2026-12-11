@@ -3,6 +3,7 @@
 import json
 import uuid
 import streamlit as st
+from db import workspace_today
 
 
 # ---------------------------------------------------------------------------
@@ -136,17 +137,10 @@ def _hhmm(value: str) -> tuple[int, int]:
 def render(conn, workspace_id):
     st.header("Technician calendar")
 
-    demo_date = "2026-12-10"
     ws = conn.execute(
-        "SELECT demo_date FROM workspaces WHERE id=?", (workspace_id,)
+        "SELECT demo_date, timezone FROM workspaces WHERE id=?", (workspace_id,)
     ).fetchone()
-    if ws and ws["demo_date"]:
-        demo_date = ws["demo_date"]
-
-    selected_date = st.date_input(
-        "Date",
-        value=__import__("datetime").date.fromisoformat(demo_date),
-    )
+    selected_date = st.date_input("Date", value=workspace_today(ws))
     date_str = selected_date.isoformat()
 
     techs = conn.execute(

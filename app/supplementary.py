@@ -6,6 +6,7 @@ import json
 import uuid
 
 import streamlit as st
+from db import workspace_today
 
 
 # ─── Stock & Supplier Offers ──────────────────────────────────────────────────
@@ -115,11 +116,8 @@ def render_stock(conn, workspace_id):
 def render_daily_figures(conn, workspace_id):
     st.header("Daily operating figures")
 
-    ws = conn.execute("SELECT demo_date FROM workspaces WHERE id=?", (workspace_id,)).fetchone()
-    demo_date = ws["demo_date"] if ws else "2026-12-10"
-
-    selected = st.date_input("Select date",
-                             value=__import__("datetime").date.fromisoformat(demo_date))
+    ws = conn.execute("SELECT demo_date, timezone FROM workspaces WHERE id=?", (workspace_id,)).fetchone()
+    selected = st.date_input("Select date", value=workspace_today(ws))
     date_str = selected.isoformat()
 
     # Payments

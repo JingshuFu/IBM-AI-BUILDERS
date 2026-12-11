@@ -1,0 +1,179 @@
+1
+00:00:00,100 --> 00:00:02,174
+“Our washer won’t drain.”
+
+2
+00:00:02,174 --> 00:00:06,840
+One address. Two washers.
+Which one needs the repair?
+
+3
+00:00:07,100 --> 00:00:10,417
+At McMaster’s DeGroote School of Business,
+
+4
+00:00:10,417 --> 00:00:14,840
+our team built AI Workspace
+for Service Startups.
+
+5
+00:00:15,100 --> 00:00:20,330
+Meet Alex, the owner of
+our sample repair shop in Toronto.
+
+6
+00:00:20,330 --> 00:00:25,561
+In the founder guide, Alex adds
+email alongside phone and text,
+
+7
+00:00:25,561 --> 00:00:29,840
+then saves the profile
+and opens the team’s dashboard.
+
+8
+00:00:30,100 --> 00:00:36,968
+Alex opens Customize Dashboard, pins
+the knowledge base, and saves the layout.
+
+9
+00:00:36,968 --> 00:00:39,356
+Three visits. One unassigned, one complete.
+
+10
+00:00:39,356 --> 00:00:42,840
+Receipts total 240 Canadian dollars.
+
+11
+00:00:43,100 --> 00:00:45,671
+Alex saves a new rule.
+
+12
+00:00:45,671 --> 00:00:49,784
+When a confirmed job
+needs a model-label photo,
+
+13
+00:00:49,784 --> 00:00:51,840
+Jamie gets the follow-up.
+
+14
+00:00:52,100 --> 00:00:57,498
+Here are four washers in Cedar Court.
+Three have verified models.
+
+15
+00:00:57,498 --> 00:01:02,896
+The upstairs washer at Cedar
+Duplex still has no verified model.
+
+16
+00:01:02,896 --> 00:01:05,840
+The label photo would settle it.
+
+17
+00:01:06,100 --> 00:01:09,764
+Back at the desk, Alex opens the message.
+
+18
+00:01:09,764 --> 00:01:14,802
+The intake agent finds a service
+note about the basement washer.
+
+19
+00:01:14,802 --> 00:01:19,840
+Two machines share this address,
+so the agent asks which floor.
+
+20
+00:01:20,100 --> 00:01:26,846
+The customer says it’s upstairs. They’re
+home from three and can send a photo later.
+
+21
+00:01:26,846 --> 00:01:29,994
+Their reply stays with the original message.
+
+22
+00:01:29,994 --> 00:01:32,242
+This demo uses template extraction.
+
+23
+00:01:32,242 --> 00:01:35,840
+A connected model can
+also draft these fields.
+
+24
+00:01:36,100 --> 00:01:39,347
+Alex checks the draft against the reply.
+
+25
+00:01:39,347 --> 00:01:43,057
+Upstairs washer. Access from three.
+Photo still pending.
+
+26
+00:01:43,057 --> 00:01:45,840
+The job is ready to confirm.
+
+27
+00:01:46,100 --> 00:01:51,970
+Alex confirms. The desk now shows four
+visits, with two awaiting assignment.
+
+28
+00:01:51,970 --> 00:01:57,840
+The rule gives Jamie a photo
+task linked to that same job.
+
+29
+00:01:58,100 --> 00:02:02,694
+Alex books Jamie from three
+thirty to four thirty.
+
+30
+00:02:02,694 --> 00:02:09,840
+After the visit, Jamie logs forty-five
+minutes on site and saves a field note.
+
+31
+00:02:10,100 --> 00:02:12,709
+Four visits. One unassigned. Two complete.
+
+32
+00:02:12,709 --> 00:02:17,492
+Next time someone calls,
+the team can use this approved reminder
+
+33
+00:02:17,492 --> 00:02:21,840
+and open the original
+note to see why it exists.
+
+34
+00:02:22,100 --> 00:02:28,013
+IBM Bob was our primary development tool
+for the original app, database and agents.
+
+35
+00:02:28,013 --> 00:02:32,660
+We shaped requirements with ChatGPT,
+tested matching and scheduling by hand,
+
+36
+00:02:32,660 --> 00:02:35,194
+and took failures back to Bob.
+
+37
+00:02:35,194 --> 00:02:39,840
+On the current web app,
+148 tests passed, with one skipped.
+
+38
+00:02:40,100 --> 00:02:43,712
+Next, we’ll pilot with one repair shop
+
+39
+00:02:43,712 --> 00:02:47,840
+and measure intake time
+and missing equipment details.

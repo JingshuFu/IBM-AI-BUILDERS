@@ -1,82 +1,40 @@
-<section id="maple-repair-preview" lang="en" aria-label="Maple Leaf Appliance Repair interactive preview">
-  <style>
-    #maple-repair-preview {
-      --paper: light-dark(#f8f8f3,#19211f); --panel: light-dark(#ffffff,#212b28);
-      --ink: light-dark(#172b25,#edf4ee); --sub: light-dark(#4f635b,#b5c7bf);
-      --line: light-dark(#d6dfd7,#42534c); --pine: light-dark(#205340,#aed9bc);
-      --on-pine: light-dark(#fff,#102d22); --wash: light-dark(#e8f1e8,#2c4035);
-      width: 100%; background: var(--paper); color: var(--ink); container-type: inline-size;
-      font: 400 14px/1.48 "DM Sans",system-ui,sans-serif; text-align: left;
-    }
-    #maple-repair-preview * { box-sizing: border-box; }
-    #maple-repair-preview [hidden] { display: none !important; }
-    #maple-repair-preview :is(h2,h3,p,blockquote,dl,dd) { margin: 0; }
-    #maple-repair-preview .mast { padding: 20px 6% 13px; background: var(--panel); }
-    #maple-repair-preview .brand { font: 600 clamp(17px,2.6cqw,23px)/1.3 Georgia,serif; }
-    #maple-repair-preview .scope { color: var(--sub); font-size: 12px; margin-top: 2px; }
-    #maple-repair-preview nav { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 6%; border-bottom: 1px solid var(--line); background: var(--panel); }
-    #maple-repair-preview button { font: inherit; color: inherit; background: none; border: 0; }
-    #maple-repair-preview nav button { padding: 11px 9px; font-weight: 600; border-bottom: 3px solid transparent; color: var(--sub); }
-    #maple-repair-preview nav button[aria-pressed="true"] { color: var(--pine); border-color: var(--pine); }
-    #maple-repair-preview .page { padding: 23px 6% 25px; }
-    #maple-repair-preview h2 { font: 500 clamp(26px,4.5cqw,38px)/1.13 Georgia,serif; letter-spacing: -.025em; }
-    #maple-repair-preview h3 { font-size: 16px; line-height: 1.35; font-weight: 650; }
-    #maple-repair-preview .context { color: var(--sub); font-size: 12px; margin: 4px 0 16px; }
-    #maple-repair-preview .metric summary { font-size:14px; }
-    #maple-repair-preview .metric strong { display:block; font-size:29px; line-height:1.2; font-weight:500; font-variant-numeric:tabular-nums; }
-    #maple-repair-preview .cols { display: grid; grid-template-columns: minmax(0,1.27fr) minmax(0,1fr); align-items: start; gap: 22px; }
-    #maple-repair-preview .stack { display: grid; gap: 16px; }
-    #maple-repair-preview .entry { padding: 8px 0; border-bottom: 1px solid var(--line); }
-    #maple-repair-preview .entry small,#maple-repair-preview .hint { color: var(--sub); }
-    #maple-repair-preview .entry small { display: block; font-size: 12px; }
-    #maple-repair-preview .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 15px; }
-    #maple-repair-preview .rule { background: var(--wash); }
-    #maple-repair-preview .box p { margin-top: 6px; }
-    #maple-repair-preview .action { display: inline-block; min-height: 38px; margin-top: 11px; padding: 8px 13px; background: var(--pine); color: var(--on-pine); font-weight: 600; font-size: 13px; border-radius: 5px; }
-    #maple-repair-preview .meta { color: var(--sub); font-size: 12px; }
-    #maple-repair-preview blockquote { border-left: 3px solid var(--pine); padding-left: 12px; margin-top: 7px; font: 500 18px/1.4 Georgia,serif; }
-    #maple-repair-preview .draft { margin-top: 10px; }
-    #maple-repair-preview .draft div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
-    #maple-repair-preview .draft dt { color: var(--sub); }
-    #maple-repair-preview .draft dd { text-align: right; }
-    #maple-repair-preview .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-    #maple-repair-preview .board { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(245px,100%),1fr)); gap: 14px; align-items:start; }
-    #maple-repair-preview .board > section { height:100%; }
-    #maple-repair-preview .field { display:grid; gap:4px; margin:10px 0; font-weight:600; }
-    #maple-repair-preview select { max-width:100%; width:100%; min-height:38px; padding:4px 8px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px; font:inherit; }
-    #maple-repair-preview ol { padding-left:22px; margin:10px 0; }
-    #maple-repair-preview li { margin-block:7px; }
-    #maple-repair-preview .settings { padding:11px 0 16px; border-top:1px solid var(--line); }
-    #maple-repair-preview summary { font-weight:650; color:var(--pine); }
-    #maple-repair-preview .option { display:flex; gap:8px; align-items:center; min-height:36px; }
-    #maple-repair-preview input { accent-color:var(--pine); }
-    #maple-repair-preview .up { border:1px solid var(--line); background:var(--panel); padding:3px 8px; border-radius:4px; margin-left:auto; color:var(--pine); }
-    #maple-repair-preview .up:disabled { visibility:hidden; }
-    #maple-repair-preview .prefs { max-width:480px; }
-    #maple-repair-preview .outline { display:inline-block; margin:5px 4px 3px 0; padding:7px 10px; border:1px solid var(--line); border-radius:5px; background:var(--panel); color:var(--pine); }
-    #maple-repair-preview :is(input[type="text"],textarea) { width:100%; min-height:36px; font:inherit; color:var(--ink); padding:7px; background:var(--panel); border:1px solid var(--line); border-radius:5px; }
-    #maple-repair-preview textarea { resize:vertical; min-height:65px; }
-    #maple-repair-preview .first-run { margin:12px 0; padding:12px 0; border-block:1px solid var(--line); }
-    #maple-repair-preview .directory { margin-bottom:15px; }
-    #maple-repair-preview .workspace-actions { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:6px 0; }
-    #maple-repair-preview .pinned-note { color:var(--pine); font-weight:600; }
-    @container (max-width:620px) { #maple-repair-preview .cols { grid-template-columns: 1fr; gap: 16px; } }
-    @container (max-width:390px) {
-      #maple-repair-preview :is(.mast,nav,.page) { padding-inline: 12px; }
-      #maple-repair-preview nav button { font-size: 13px; padding-inline: 5px; }
-    }
-    @media (pointer:coarse) { #maple-repair-preview button { min-height: 44px; } }
-  </style>
-  <header class="mast">
-    <div class="brand" id="maple-brand">Maple Leaf Appliance Repair</div>
-    <div class="scope" id="maple-scope">Toronto · Interactive preview with sample data</div>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA5klEQVR4nNVX0RHDIAgVLqtkiI6QRTpABukAWaQjZIgOk3zZMx6KgIcnfyEx7/FAFAiZXd/3lft6GmwHpM/oCU5hYOmFFwn0Bs9JoBV83U8TCdASoIB/n5f4P8h/0gZe89dMpIAEoFWNJgKWPHNE2BRYwFvWFxWwAlNGqaEqwp62WBanEWkVUxGgpIw+KZHhKRAT4LaVtBvOp8BwAlyRTVeEqm0YoxzWB6ygqQ1PAXsc94iy1htYBTTXLMn6OW5EEiIurbgEokkXhGAbTNb9VNcJbAf8B0Xv6SgOqZg7PMEfBLxI5Bg3Ixp3JDo8OuIAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="base.css">
+  <title>Maple Leaf | Service operations</title>
+  <script>
+    try {
+      if (localStorage.getItem("maple-appearance") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+</head>
+<body>
+<main id="maple-repair-preview" aria-label="Maple Leaf Appliance Repair interactive preview">
+
+  <header class="workspace-header workspace-topbar">
+    <div class="mast workspace-wordmark">
+      <span class="brand-mark workspace-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand" id="maple-brand">Maple Leaf Appliance Repair</div>
+        <div class="scope" id="maple-scope">Toronto · Sample workspace</div>
+      </div>
+    </div>
+    <nav class="workspace-nav" aria-label="Workspace">
+      <button type="button" id="maple-home" aria-controls="maple-operations" aria-pressed="true">Overview</button>
+      <button type="button" id="maple-guide" aria-controls="maple-launch" aria-pressed="false">Founder guide</button>
+      <button type="button" id="maple-agent" aria-controls="maple-intake" aria-pressed="false">Repair intake</button>
+      <button type="button" id="maple-regional" aria-controls="maple-regional-page" aria-pressed="false">Equipment lookup</button>
+    </nav>
+    <div class="workspace-account">
+      <button type="button" id="maple-theme" title="Switch to light theme" aria-label="Switch to light theme"><span aria-hidden="true">☀</span></button>
+      <span class="workspace-avatar" id="maple-avatar" aria-label="Alex Morgan, owner">AM</span>
+    </div>
   </header>
-  <nav aria-label="Workspace">
-    <button type="button" id="maple-guide" aria-controls="maple-launch" aria-pressed="true">Founder guide</button>
-    <button type="button" id="maple-home" aria-controls="maple-operations" aria-pressed="false">Company dashboard</button>
-    <button type="button" id="maple-agent" aria-controls="maple-intake" aria-pressed="false">Repair Intake Agent</button>
-    <button type="button" id="maple-regional" aria-controls="maple-regional-page" aria-pressed="false">Regional Equipment Model Agent</button>
-  </nav>
   <section class="page" id="maple-launch" aria-labelledby="maple-guide">
     <h2>Set up your repair business</h2><p class="context">Founder guide · Choose a fresh workspace or explore the Toronto sample company.</p>
     <div class="workspace-actions">
@@ -91,9 +49,14 @@
         <label class="field">Who handles booking and visits?
           <select id="maple-new-team"><option value="solo">I handle everything</option><option value="team">I book appointments and a technician visits</option></select>
         </label>
-        <label class="field">Where will new requests arrive?
-          <select id="maple-new-channel"><option>Phone</option><option>SMS</option><option>Email</option></select>
-        </label>
+        <fieldset class="field request-channels" id="maple-new-channels">
+          <legend>Where will new requests arrive? <span class="meta">Select all that apply.</span></legend>
+          <div class="channel-options">
+            <label><input type="checkbox" name="request-channel" value="Phone" checked>Phone</label>
+            <label><input type="checkbox" name="request-channel" value="SMS">SMS</label>
+            <label><input type="checkbox" name="request-channel" value="Email">Email</label>
+          </div>
+        </fieldset>
         <label class="field">Your workflow steps in order<textarea id="maple-new-flow" maxlength="420" required></textarea></label>
         <p class="meta">Guided template · Edit these steps before saving. Use fictional customer information in this preview.</p>
         <button type="submit" class="action">Save setup and open my dashboard</button>
@@ -119,7 +82,16 @@
     </div>
   </section>
   <section class="page" id="maple-operations" aria-labelledby="maple-home" hidden>
-    <h2>Team operations</h2><p class="context" id="maple-context">Thursday, December 10 · Alex Morgan, owner</p>
+    <div class="overview-heading">
+      <div class="overview-heading-copy">
+        <p class="context" id="maple-context">Thursday, December 10, 2026 · Alex Morgan, owner</p>
+        <h2 id="maple-overview-title">Dispatch desk</h2>
+        <p class="shift-brief" id="maple-shift-brief" hidden></p>
+      </div>
+      <button type="button" class="outline" id="maple-personalize" aria-controls="maple-settings">Customize dashboard</button>
+    </div>
+    <div id="maple-overview"></div>
+    <details id="maple-workspace-tools"><summary>Workspace tools &amp; settings</summary>
     <details class="settings" id="maple-settings"><summary>Customize dashboard</summary>
       <div class="prefs"><p class="meta">Choose which tools, shortcuts and figures appear, then move your priorities up.</p>
         <div id="maple-picks"></div>
@@ -159,9 +131,7 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
         <details class="box metric" id="maple-unassigned"><summary>Unassigned work orders<strong id="maple-queue">1</strong></summary><p id="maple-queue-orders"></p></details>
         <details class="box metric" id="maple-finished"><summary>Completed today<strong id="maple-complete">1</strong></summary><p id="maple-done-orders"></p></details>
         <section class="box" id="maple-calendar"><h3>Technician calendar</h3>
-          <div class="entry">08:00 · Willow House<small>Alex Morgan · Completed</small></div>
-          <div class="entry">13:00 · Ash Townhouse<small>Jamie Lee · Scheduled</small></div>
-          <div class="entry" id="maple-visit" hidden>15:30 · Cedar Duplex<small id="maple-visit-state"></small></div>
+          <div id="maple-calendar-visits"></div>
         </section>
         <section class="box" id="maple-tasks"><h3>Team follow-ups</h3>
           <div class="entry">Confirm access at Birch Bungalow<small>Alex Morgan · Open · WO-003</small></div>
@@ -262,6 +232,7 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
   #maple-repair-preview #maple-order-draft:disabled { opacity:0.55; }
 </style>
     </div>
+    </details>
   </section>
   <section class="page" id="maple-fresh-intake" hidden><h2>Repair Intake Agent</h2><p>This workspace has no incoming requests yet.</p><button type="button" class="outline" id="maple-open-example">Try the separate Toronto sample request</button></section>
   <section class="page" id="maple-regional-page" aria-labelledby="maple-regional" hidden>
@@ -330,7 +301,8 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
     </div>
   </section>
   <div id="maple-status" class="announcement" aria-live="polite"></div>
-</section>
+</main>
+<link rel="stylesheet" href="workspace.css">
 <script id="maple-schedule-fixture" type="application/json">
 {
   "travel": {
@@ -731,6 +703,7 @@ Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
   ]
 }
 </script>
+<script src="overview.js"></script>
 <script>
 (() => {
 const mapleOperations = JSON.parse(document.getElementById("maple-operations-fixture").textContent);
@@ -918,6 +891,20 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
 
   const root = document.getElementById("maple-repair-preview");
   const get = name => root.querySelector("#maple-" + name);
+  function syncTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    const label = dark ? "Switch to light theme" : "Switch to dark theme";
+    get("theme").title = label;
+    get("theme").setAttribute("aria-label", label);
+    get("theme").firstElementChild.textContent = dark ? "☀" : "☾";
+  }
+  syncTheme();
+  get("theme").addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("maple-appearance", theme); } catch {}
+    syncTheme();
+  });
   const modules = {
     visits: "Today’s visits", unassigned: "Unassigned work orders", finished: "Completed today",
     calendar: "Technician calendar", tasks: "Team follow-ups",
@@ -925,6 +912,8 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     stock: "Stock & supplier offers", results: "Operating results", catalog: "Agent catalog", "regional-shortcut":"Regional Equipment Model Agent"
   };
   const standard = Object.keys(modules);
+  const channelInputs = Array.from(get("new-channels").querySelectorAll("input"));
+  const channelOptions = channelInputs.map(input => input.value);
   const recommended = {
     first: ["lookup", "shortcut", "visits", "workflow"],
     hire: ["tasks", "calendar", "workflow", "shortcut", "unassigned", "visits", "finished", "lookup", "regional-shortcut", "knowledge", "stock", "results", "catalog"]
@@ -938,9 +927,11 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
   function clean(value, max = 120) { return typeof value === "string" ? value.trim().slice(0,max) : ""; }
   function restoreFounder(raw = {}) {
     raw = raw || {};
+    const previousChannel = channelOptions.includes(raw.channel) ? raw.channel : "Phone";
+    const selected = Array.isArray(raw.channels) ? raw.channels : [previousChannel];
     return {
       name:clean(raw.name,60), service:clean(raw.service,90), team: raw.team === "team" ? "team" : "solo",
-      channel:["Phone","SMS","Email"].includes(raw.channel) ? raw.channel : "Phone", flow:clean(raw.flow,420),
+      channels:channelOptions.filter(channel => selected.includes(channel)), flow:clean(raw.flow,420),
       rows:Array.isArray(raw.rows) ? raw.rows.filter(row => Array.isArray(row) && row.length === 3 && row.every(v=>typeof v === "string")).slice(0,20).map(row=>row.map(v=>clean(v,96))) : [],
       sources:Array.isArray(raw.sources) ? raw.sources.slice(0,20).map(note=>clean(note,150)) : [],
       layout:savedLayout(raw.layout, recommended.first)
@@ -953,7 +944,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     const page = snapshot?.privateContent?.view;
     const priv = snapshot?.privateContent || {};
     return {
-      view: ["home","agent","guide","regional"].includes(page) ? page : "guide",
+      view: ["home","agent","guide","regional"].includes(page) ? page : "home",
       blank:priv.blank === true, founder:restoreFounder(priv.founder),
       operations:priv.operations || {}, phone:saved.phone === true, consent:saved.consent === true,
       confirmedSource: saved.confirmedSource === "CALL-101" ? "CALL-101" : "MSG-101",
@@ -987,6 +978,11 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     try { stored = JSON.parse(localStorage.getItem("maple-workspace-preview-v2")); } catch {}
   }
   let state = restore(window.openai?.widgetState ?? stored);
+  const routes = {home: "#dashboard", guide: "#founder", agent: "#intake", regional: "#equipment"};
+  function routeFromUrl() {
+    return Object.keys(routes).find(key => routes[key] === location.hash);
+  }
+  state.view = routeFromUrl() || state.view;
   let selectedTool = "";
   const currentLayout = () => state.blank ? state.founder.layout : state.layout;
   const setLayout = items => { if (state.blank) state.founder.layout = items; else state.layout = items; };
@@ -1110,6 +1106,23 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     openIntake: () => navigate("agent"),
     isSample: () => !state.blank
   });
+  const overview = window.createMapleOverview?.(get("overview"), {
+    openTool, navigate: key => key === "agent" ? navigate(key) : openTool(key),
+    ledger: mapleOperations, toolLabels: Object.fromEntries([...document.querySelectorAll("[id^=maple-]")].flatMap(node => {
+      const title = node.querySelector("h3, summary");
+      return title ? [[node.id.slice(6), title.textContent]] : [];
+    }))
+  });
+  function openTool(key) {
+    if (!standard.includes(key)) return;
+    selectedTool = key;
+    get("directory").open = false;
+    get("workspace-tools").open = true;
+    get("settings").open = false;
+    render();
+    if (!state.blank && get(key).tagName === "DETAILS") get(key).open = true;
+    get("back-board").focus();
+  }
   function openDirectory() {
     const directory = get("tool-list");
     for (const key of standard) {
@@ -1117,12 +1130,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
       button.type = "button";
       button.className = "outline";
       button.textContent = modules[key];
-      button.addEventListener("click", () => {
-        selectedTool = key;
-        get("directory").open = false;
-        render();
-        get("back-board").focus();
-      });
+      button.addEventListener("click", () => openTool(key));
       directory.append(button);
     }
   }
@@ -1152,7 +1160,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     get("new-name").value = f.name;
     get("new-service").value = f.service;
     get("new-team").value = f.team;
-    get("new-channel").value = f.channel;
+    for (const input of channelInputs) input.checked = f.channels.includes(input.value);
     get("new-flow").value = f.flow || firstRun(f.team);
   }
   function addHousehold(row, note = "Founder-entered customer record") {
@@ -1222,12 +1230,15 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     const blank = state.blank;
     const first = state.founder;
     get("brand").textContent = blank ? first.name || "New business workspace" : "Maple Leaf Appliance Repair";
-    get("scope").textContent = blank ? "Founder workspace · Practice records" : "Toronto · Interactive preview with sample data";
+    get("scope").textContent = blank ? "Founder workspace · Practice records" : "Toronto · Sample workspace";
+    get("avatar").textContent = blank ? (first.name || "Founder").slice(0, 1).toUpperCase() : "AM";
+    get("avatar").setAttribute("aria-label", blank ? "Founder" : "Alex Morgan, owner");
     get("sample-guide").hidden = blank;
     get("foundation").hidden = !blank;
     get("blank-start").textContent = first.name ? "Reopen my business setup" : "Start a blank workspace";
     get("startup-records").hidden = !blank;
-    get("fresh-stats").textContent = first.service + " · " + first.channel + " intake · " + first.rows.length + " saved household / appliance records · 0 work orders";
+    const intakeSummary = first.channels.length ? "Intake via " + first.channels.join(", ") : "Intake channels not set";
+    get("fresh-stats").textContent = first.service + " · " + intakeSummary + " · " + first.rows.length + " saved household / appliance records · 0 work orders";
     get("fresh-steps").textContent = first.flow || "Save a starting workflow in Founder guide.";
     const customerRecords = linkedCustomers(first);
     get("fresh-list").textContent = customerRecords.map(([customer,site,appliance,name,address,unit])=>name + " · " + address + " · " + unit + " (" + [customer,site,appliance].join(" / ") + ")").join(" · ") || "No households yet.";
@@ -1240,7 +1251,10 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     get("records").value = state.records;
     showPlan();
     const context = {first: "First customer plan", hire: "First hire plan"};
-    get("context").textContent = blank ? (first.name || "New company") + " · Founder dashboard" : "Thursday, December 10 · Alex Morgan, owner" + (state.plan ? " · " + context[state.plan] : "");
+    get("context").textContent = blank ? (first.name || "New company") + " · Founder dashboard" : "Thursday, December 10, 2026 · Alex Morgan, owner" + (state.plan ? " · " + context[state.plan] : "");
+    get("overview-title").textContent = selectedTool ? modules[selectedTool] : "Dispatch desk";
+    get("operations").classList.toggle("is-overview", !selectedTool && view === "home");
+    get("overview").hidden = Boolean(selectedTool);
     const board = get("board");
     const visible = selectedTool ? [selectedTool] : currentLayout();
     get("tool-view").hidden = !selectedTool;
@@ -1265,10 +1279,29 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     get("today-orders").textContent = "WO-001 Willow House · WO-002 Ash Townhouse · WO-003 Birch Bungalow" + (step >= 2 ? " · WO-005 Cedar Duplex" : "");
     get("queue-orders").textContent = "WO-003 Birch Bungalow" + (step === 2 ? " · WO-005 Cedar Duplex" : "");
     get("done-orders").textContent = "WO-001 Willow House" + (step === 4 ? " · WO-005 Cedar Duplex" : "");
-    get("visit").hidden = step < 3;
     const booked = calendarTime(state.slot), end = calendarTime(state.slot + schedule.duration), done = calendarTime(state.slot + 45);
-    get("visit").firstChild.textContent = booked + " · Cedar Duplex";
-    get("visit-state").textContent = step === 4 ? "Jamie Lee · Completed at " + done : "Jamie Lee · Scheduled until " + end;
+    const bookings = blank ? [] : [
+      { time: "08:00", site: "Willow House", technician: "Alex Morgan", status: "Completed" },
+      { time: schedule.last_booking.scheduled_start, site: "Ash Townhouse", technician: "Jamie Lee", status: "Scheduled" }
+    ];
+    if (!blank && step >= 3) bookings.push({
+      time: booked, site: "Cedar Duplex", technician: "Jamie Lee",
+      status: step === 4 ? "Completed" : "Scheduled",
+      detail: step === 4 ? "at " + done : "until " + end
+    });
+    const scheduled = bookings.filter(visit => visit.status === "Scheduled");
+    get("shift-brief").hidden = Boolean(selectedTool) || !currentLayout().includes("calendar");
+    get("shift-brief").textContent = scheduled.length
+      ? "On the schedule · " + scheduled.map(visit => visit.time + " " + visit.site).join("  /  ")
+      : "No visits booked.";
+    get("calendar-visits").replaceChildren(...bookings.map(visit => {
+      const row = document.createElement("div");
+      row.className = "entry";
+      const note = document.createElement("small");
+      note.textContent = visit.technician + " · " + [visit.status, visit.detail].filter(Boolean).join(" ");
+      row.append(visit.time + " · " + visit.site, note);
+      return row;
+    }));
     get("followup").textContent = linked ? "Request Cedar Duplex model-label photo · " + (state.taskOwner === "Alex" ? "Alex Morgan" : "Jamie Lee") + " · Open" : "Jamie Lee has no open follow-ups.";
     get("save-rule").hidden = rule;
     get("version").textContent = "Current version · VISIT-v" + (rule ? "2" : "1");
@@ -1302,7 +1335,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     get("phone-consent").hidden = !phone || (step >= 2 && state.consent);
     get("evidence").hidden = blocked;
     get("review").hidden = blocked;
-    get("intake-context").textContent = "Cedar Duplex · " + (phone ? callSource : "MSG-101") + " · Simulated intake";
+    get("intake-context").textContent = "Cedar Duplex · " + (phone ? callSource : "MSG-101") + " · Repair Intake Agent · Simulated intake";
     get("source-label").textContent = phone ? "Sample call transcript · " + callSource : "Sam Patel · Incoming SMS";
     get("source-quote").textContent = phone && state.consent ? callExample.turns.map(turn=>turn.speaker + ": " + turn.text).join("  ") : "“Our washer won't drain. Could someone come by today?”";
     get("confirm-symptom").hidden = step === 0;
@@ -1316,6 +1349,27 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
       get("draft-copy").textContent = "Extract the symptom, upstairs location, access time and pending photo from the three turns.";
     }
     get("next").textContent = step === 0 ? (phone ? "Draft from call transcript" : "Use sample customer reply") : step === 1 ? "Confirm work order" : "View on dashboard";
+    if (view === "home" && !selectedTool) {
+      const stages = [
+        ["Awaiting review", "Two washers are on file at Cedar Duplex. Confirm the floor with Sam before booking.", "Review request", "agent"],
+        ["Draft ready", "Sam confirmed the upstairs washer and access from 15:00. The model label is still missing.", "Review draft", "agent"],
+        ["Ready to dispatch", "Choose a visit time for Jamie. Sam will be home from 15:00.", "Schedule visit", "shortcut"],
+        ["Visit scheduled", "Jamie is booked at Cedar Duplex. Review the field report when the visit is complete.", "Review visit", "shortcut"],
+        ["Visit complete", state.learned ? "The approved model-label reminder is ready for future visits." : "Jamie still needs a readable model label. Review the reminder from the field report.", "View field reminder", "knowledge"]
+      ];
+      const [status, caption, label, action] = state.blank
+        ? ["Inbox empty", "Incoming service requests will appear here.", "Open repair intake", "agent"]
+        : stages[state.step];
+      const source = state.step >= 2 ? "WO-005" : (state.phone ? "CALL-101" : "MSG-101");
+      const count = key => state.blank ? 0 : Number(get(key).textContent);
+      const visits = count("total"), unassigned = count("queue"), completed = count("complete");
+      overview?.render({
+        blank: state.blank, bookings, layout: currentLayout(), counts: {visits, unassigned, completed},
+        statusCounts: {completed, unassigned, scheduled: visits - unassigned - completed},
+        ticket: {ref: state.blank ? "Repair intake" : source + "  /  Cedar Duplex",
+          title: state.blank ? "Service requests" : state.symptom, status, caption, label, action}
+      });
+    }
   }
   function update(message) {
     render();
@@ -1325,12 +1379,21 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     if (window.openai?.setWidgetState) window.openai.setWidgetState(snapshot)?.catch(() => {});
     else try { localStorage.setItem("maple-workspace-preview-v2", JSON.stringify(snapshot)); } catch {}
   }
-  function navigate(view) {
+  function navigate(view, updateUrl = true) {
     selectedTool = "";
+    get("workspace-tools").open = !overview;
+    get("settings").open = false;
     state.view = view;
+    if (updateUrl && location.hash !== routes[view]) history.pushState(null, "", routes[view]);
     update({home:"Company dashboard.", agent:"Repair Intake Agent.", guide:"Founder guide.", regional:"Regional Equipment Model Agent."}[view]);
     get(view).focus();
   }
+  window.addEventListener("hashchange", () => navigate(routeFromUrl() || "home", false));
+  get("personalize").addEventListener("click", () => {
+    get("workspace-tools").open = true;
+    get("settings").open = true;
+    get("settings").querySelector("summary").focus();
+  });
   get("guide").addEventListener("click", () => navigate("guide"));
   for (const name of ["regional","open-regional","catalog-regional"]) get(name).addEventListener("click", () => {regionalLookup(); navigate("regional");});
   get("investigate-model").addEventListener("click", () => {
@@ -1363,7 +1426,7 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     f.name = get("new-name").value.trim();
     f.service = get("new-service").value.trim();
     f.team = get("new-team").value;
-    f.channel = get("new-channel").value;
+    f.channels = channelInputs.filter(input => input.checked).map(input => input.value);
     f.flow = get("new-flow").value.trim();
     if (firstSave) f.layout = recommended[f.team === "team" ? "hire" : "first"].slice();
     navigate("home");
@@ -1426,7 +1489,8 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
     selectedTool = "";
     get("settings").open = false;
     update("Dashboard preferences saved.");
-    get("settings").querySelector("summary").focus();
+    get("workspace-tools").open = !overview;
+    get("personalize").focus();
   });
   get("address").addEventListener("change", showProperty);
   get("home").addEventListener("click", () => navigate("home"));
@@ -1467,6 +1531,9 @@ function createExpandedModules(root, data, {load, save, openIntake, isSample = (
   buildOptions();
   showProperty();
   regionalLookup();
+  get("workspace-tools").open = !overview;
   render();
 })();
 </script>
+</body>
+</html>

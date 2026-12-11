@@ -1,0 +1,28 @@
+#maple-repair-preview a { color: var(--accent-soft-text); text-underline-offset: 3px; }
+#maple-repair-preview a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#maple-repair-preview .workspace-wordmark { color: var(--text); text-decoration: none; }
+#maple-repair-preview .workspace-wordmark .scope { display: block; }
+#maple-repair-preview .workspace-nav a { display: grid; place-items: center; text-decoration: none; }
+#maple-repair-preview :is(.outline,.action,.desk-record,.desk-switch) { text-decoration: none; }
+#maple-repair-preview .desk-switch { font-size: 13px; color: var(--text); padding: 8px; border: 1px solid var(--stroke); border-radius: 5px; }
+#maple-repair-preview .desk-content > h1 { margin: 0 0 20px; font: 600 clamp(30px,3.1vw,49px)/1.1 "Inter",system-ui,sans-serif; letter-spacing: -.05em; }
+#maple-repair-preview .desk-content .box h2 { font: 620 clamp(18px,1.48vw,25px)/1.25 "Inter",system-ui,sans-serif; letter-spacing: -.035em; margin-bottom: 12px; }
+#maple-repair-preview .desk-content .stack { display: grid; gap: 13px; }
+#maple-repair-preview .desk-content .stack > :is(.action,.outline) { justify-self: start; }
+#maple-repair-preview .desk-content :is(p,dd,small,.entry) { overflow-wrap: anywhere; }
+#maple-repair-preview .desk-content .box { min-width: 0; }
+#maple-repair-preview .desk-content .entry { padding-block: 12px; }
+#maple-repair-preview .desk-content input:not([type=checkbox],[type=radio],[type=hidden],[type=file]) { width: 100%; max-width: 100%; min-width: 0; min-height: 38px; padding: 6px 9px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--stroke); border-radius: 4px; }
+#maple-repair-preview .desk-content :is(select,textarea,input[type=file]) { min-width: 0; max-width: 100%; }
+#maple-repair-preview .desk-content .cols { align-items: start; }
+#maple-repair-preview .desk-content form + form { margin-top: 13px; }
+#maple-repair-preview .desk-record { display: grid; border-bottom: 1px solid var(--stroke); gap: 2px; }
+#maple-repair-preview .desk-record span { color: var(--secondary); }
+#maple-repair-preview .desk-directory { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+#maple-repair-preview #maple-workspace-tools { border-top: 1px solid var(--stroke); margin-top: 20px; padding-top: 8px; }
+#maple-repair-preview .desk-preferences { max-width: 680px; }
+#maple-repair-preview .pin-order { list-style: none; margin: 0 0 14px; padding: 0; }
+#maple-repair-preview .pin-order li { display: flex; align-items: center; gap: 5px; border-bottom: 1px solid var(--stroke); }
+#maple-repair-preview .pin-order li label { flex: 1; }
+#maple-repair-preview .pin-order :disabled { opacity: .35; }
+#maple-repair-preview .desk-pins { margin-top: 16px; }

@@ -9,8 +9,10 @@ or:
 import sys
 import types
 import unittest
+from datetime import date, datetime, timezone
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
+from zoneinfo import ZoneInfo
 
 # Allow importing app modules without installing Streamlit
 ROOT = Path(__file__).parent.parent
@@ -43,6 +45,7 @@ def _make_st_stub():
 sys.modules.setdefault("streamlit", _make_st_stub())
 
 import db  # noqa: E402
+import supplementary  # noqa: E402
 from calendar_view import validate_appointment, _hhmm  # noqa: E402
 from intake_agent import (  # noqa: E402
     _extract_symptom,
@@ -327,6 +330,25 @@ class TestDateAccuracy(unittest.TestCase):
 
     def tearDown(self):
         self.conn.close()
+
+    def test_daily_figures_uses_workspace_date_for_new_and_sample_companies(self):
+        self.conn.execute(
+            "INSERT INTO workspaces(id,name,timezone) VALUES('NEW','New company','America/Toronto')"
+        )
+        # The date in Toronto is still Dec 11 just after midnight UTC.
+        instant = datetime(2026, 12, 12, 2, tzinfo=timezone.utc)
+        with patch.object(db, "datetime", wraps=datetime) as clock, patch.object(supplementary, "st") as ui:
+            clock.now.side_effect = instant.astimezone
+            ui.date_input.side_effect = lambda label, value: value
+            ui.columns.return_value = [MagicMock(), MagicMock()]
+            supplementary.render_daily_figures(self.conn, "NEW")
+            clock.now.assert_called_once_with(ZoneInfo("America/Toronto"))
+            ui.date_input.assert_called_once_with("Select date", value=date(2026, 12, 11))
+            ui.metric.assert_any_call("Payments received", "CAD 0.00")
+            ui.date_input.reset_mock()
+            supplementary.render_daily_figures(self.conn, "COMP-01")
+            ui.date_input.assert_called_once_with("Select date", value=date(2026, 12, 10))
+            ui.metric.assert_any_call("Payments received", "CAD 240.00")
 
     def test_today_visits_counts_service_date_only(self):
         """Orders with service_date != demo_date must NOT appear in today's count."""

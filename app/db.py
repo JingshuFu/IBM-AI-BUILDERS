@@ -2,12 +2,22 @@
 
 import json
 import sqlite3
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 DB_PATH = Path(__file__).parent.parent / "workspace.db"
 COMPANY_JSON = Path(__file__).parent.parent / "bob-starter" / "company.json"
 INBOX_JSON = Path(__file__).parent.parent / "bob-starter" / "inbox.json"
 OPERATIONS_JSON = Path(__file__).parent.parent / "bob-starter" / "operations.json"
+
+
+def workspace_today(workspace) -> date:
+    """Use the sample's fixed date or the current date in the company's timezone."""
+    if workspace and workspace["demo_date"]:
+        return date.fromisoformat(workspace["demo_date"])
+    timezone_name = workspace["timezone"] if workspace else "America/Toronto"
+    return datetime.now(ZoneInfo(timezone_name)).date()
 
 
 def get_conn(db_path=None):
@@ -74,6 +84,15 @@ def init_db(conn):
         model TEXT,
         model_source_id TEXT,
         location_source_id TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS site_intake_answers (
+        workspace_id TEXT NOT NULL,
+        site_id TEXT NOT NULL,
+        field_id TEXT NOT NULL,
+        label TEXT NOT NULL,
+        answer TEXT NOT NULL,
+        PRIMARY KEY (workspace_id, site_id, field_id)
     );
 
     CREATE TABLE IF NOT EXISTS technicians (
@@ -322,7 +341,6 @@ def seed_sample_company(conn):
 
     # Founder setup answers
     fa = company["founder_setup_answers"]
-    pinned = json.dumps(company.get("pinned_modules", []))
     conn.execute(
         """INSERT OR IGNORE INTO founder_setup
         (workspace_id,service,team_stage,request_channels,existing_records,handoff,plan_approved,plan_source,completed_steps)
@@ -331,12 +349,18 @@ def seed_sample_company(conn):
          json.dumps(fa["request_channels"]), fa["existing_records"], fa["handoff"])
     )
 
-    # Dashboard layout from pinned_modules + defaults
-    default_items = ["metric_today_visits", "metric_unassigned", "metric_completed",
-                     "team_follow_ups", "technician_calendar", "agent_intake", "agent_regional"]
+    # Include receipts in the starter desk, preserving manually saved layouts.
+    previous_defaults = ["metric_today_visits", "metric_unassigned", "metric_completed",
+                         "team_follow_ups", "technician_calendar", "agent_intake", "agent_regional"]
+    default_items = [*previous_defaults, "daily_figures"]
     conn.execute(
         "INSERT OR IGNORE INTO dashboard_layout(workspace_id,item_ids) VALUES(?,?)",
         (ws, json.dumps(default_items))
+    )
+    conn.execute(
+        """UPDATE dashboard_layout SET item_ids=? WHERE workspace_id=? AND item_ids=?
+           AND updated_at=(SELECT created_at FROM workspaces WHERE id=?)""",
+        (json.dumps(default_items), ws, json.dumps(previous_defaults), ws),
     )
 
     # Customers

@@ -1,7 +1,20 @@
 # AI Workspace for Service Startups
 
 **IBM AI Builders Challenge – North America · AI for Business**  
-**Project stage** · Interactive preview with synthetic records and simulated agent responses. The Bob development brief specifies the next build, a local Streamlit application backed by SQLite with a configurable model provider. [Preview source](.previews/repair-workspace.html) · [Bob development brief](bob-starter/PROMPT.md)
+**Project stage** · A local web application for service founders. The dispatch desk, founder guide, intake agent and management tools share one SQLite workspace. The Toronto sample uses synthetic records. You can also create a company with an empty customer list.
+
+## Open the operations desk
+
+From the repository root, use Python 3.10 or later.
+
+```sh
+python -m pip install -r requirements.txt
+python app/desk.py
+```
+
+Open [the local dashboard](http://127.0.0.1:8510/). Use **Workspaces** to create or reopen a company. The default database is `workspace.db`. To rehearse with a separate database, run `python app/desk.py --db rehearsal.db --port 8511` and open [the rehearsal desk](http://127.0.0.1:8511/).
+
+The sample desk opens on December 10, 2026. Select a total to inspect its orders, open the intake card to review the incoming repair request, or use **Customize dashboard** to choose and order tools. The local intake path works without model credentials. A configured provider can assist extraction, with owner review before confirmation. The original Streamlit interface can still open the same database with `python -m streamlit run app/main.py`. [Development brief](bob-starter/PROMPT.md)
 
 **We guide service founders through setting up operations before their first customer arrives.** Founders choose what to record, how a job moves between roles and which tools belong on their dashboard. As the company grows, employees and AI agents can use the same customer records and approved company knowledge. The demo follows Alex Morgan, a Toronto appliance repair founder, from setting up alone to handing work to apprentice Jamie Lee.
 
@@ -87,7 +100,7 @@ The team will validate this handoff with a residential repair practitioner using
 | Capability | Proposed technology | Example |
 | --- | --- | --- |
 | Draft a company workflow | A language model API returning JSON | The owner describes a job. The model proposes ordered steps, responsible roles, fields to capture and a completion condition for each step. The team can use a model it already has access to, such as one served through [IBM watsonx.ai](https://www.ibm.com/products/watsonx-ai). |
-| Edit and run the workflow | Python and Streamlit forms | Alex saves the photo follow-up rule as a new version of Repair visit. Confirmation evaluates the saved rule and creates one linked task for its designated owner when the label photo is pending. [Streamlit forms](https://docs.streamlit.io/develop/concepts/architecture/forms) |
+| Edit and run the workflow | Python, web forms and SQLite | Alex saves the photo follow-up rule as a new version of Repair visit. Confirmation evaluates the saved rule and creates one linked task for its designated owner when the label photo is pending. |
 | Schedule a visit and track work | Python scheduling rules and a configurable owner dashboard | Use technician shifts, existing appointments, visit duration and estimated travel to suggest a slot. The owner confirms the assignment. The owner chooses which orders to see, such as unassigned visits or visits waiting for customer confirmation. |
 | Turn source material into draft records | Model extraction, Pydantic validation and user review | A customer spreadsheet and a service note can refer to the same job. The assistant proposes a match for review and leaves unknown values blank. Pydantic checks field types and constraints. [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) |
 | Save progress, history and exports | Python and SQLite | Store each version of the company's workflow template separately from the jobs that use it. Each job references its template version and stores its own current step, confirmed values and source IDs. Python advances the steps, checks for duplicate imports and exports linked CSV tables. [SQLite](https://www.sqlite.org/about.html) |
@@ -189,7 +202,7 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 演示按 **创业引导 → 公司 Dashboard → 报修接单助手 → 团队跟进** 展开。先看 Alex 怎样搭建自己的公司工作台，再看一个 Agent 怎样按 Alex 定下的规则处理一条具体报修。已有团队也能直接进入 Dashboard 或单独打开 Agent。
 
-目前可在交互预览中使用模拟公司资料，体验创业引导、工作台和接单助手的预设回应。给 Bob 的开发指令面向下一步可运行的 Streamlit 应用，采用 SQLite 存储并可配置真实模型。[预览源文件](.previews/repair-workspace.html) · [Bob 英文开发指令](bob-starter/PROMPT.md) · [中文翻译](bob-starter/PROMPT.zh-CN.md) · [公司 Dashboard 全景](#公司-dashboard-全景) · [第一版数据集清单](#第一版需要哪些数据集) · [三分钟完整演示](#三分钟完整演示) · [美国与加拿大市场数据](MARKET_DATA.md)
+独立网页工作台已接入 SQLite。创业引导、Dashboard、接单 Agent 和派工板共用公司的经营记录。安装依赖后，在仓库根目录运行 `python app/desk.py`，打开[本机工作台](http://127.0.0.1:8510/)。Toronto 样例使用模拟数据；在 **Workspaces** 可建立空白公司。[预览源文件](.previews/repair-workspace.html) · [Bob 英文开发指令](bob-starter/PROMPT.md) · [中文翻译](bob-starter/PROMPT.zh-CN.md) · [公司 Dashboard 全景](#公司-dashboard-全景) · [第一版数据集清单](#第一版需要哪些数据集) · [三分钟完整演示](#三分钟完整演示) · [美国与加拿大市场数据](MARKET_DATA.md)
 
 ### 第一位客户来之前，怎样开始
 
@@ -261,7 +274,7 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 | 要实现的能力 | 拟用技术 | 如何使用 |
 | --- | --- | --- |
 | 根据公司做法拟出流程 | 大语言模型 API，以 JSON 返回草稿 | 模型提出步骤、负责岗位、要填的字段和完成条件，老板调整后保存。运行时模型依团队的访问权限和样例测试结果选定，IBM watsonx.ai 是候选平台之一。[IBM watsonx.ai](https://www.ibm.com/products/watsonx-ai) |
-| 编辑流程并按岗位执行 | Python 和 Streamlit 表单 | Alex 将补照片规则保存为「上门维修」的新版本。确认工单时，系统按已保存的规则判断是否缺照片，并为指定负责人生成一条关联待办。[Streamlit 表单文档](https://docs.streamlit.io/develop/concepts/architecture/forms) |
+| 编辑流程并按岗位执行 | Python、网页表单和 SQLite | Alex 将补照片规则保存为「上门维修」的新版本。确认工单时，系统按已保存的规则判断是否缺照片，并为指定负责人生成一条关联待办。 |
 | 排班派工和跟进进度 | Python 排班规则和可配置的管理页 | 结合维修员工班表、已有预约、预计服务时长和路程找出可用时段，由老板确认派工。老板可选择查看待分派的工单，或仍需客户确认的服务。 |
 | 从旧资料和新消息提取记录 | 模型提取、Pydantic 校验、用户确认 | 从表格或消息提取客户和服务事项。缺少的信息留空，名称相近的客户由用户核实后归档。[Pydantic 文档](https://docs.pydantic.dev/latest/concepts/models/) |
 | 保存客户历史、进度和导出数据 | Python 和 SQLite | 每张工单关联客户、流程版本、负责人、当前步骤和来源。CSV 导出附上固定编号和字段说明，便于在其他工具中还原关联。[SQLite 说明](https://www.sqlite.org/about.html) |
