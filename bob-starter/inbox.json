@@ -10,5 +10,21 @@
       "received_at": "2026-12-10T10:20:00-05:00",
       "text": "Our washer won't drain. Could someone come by today?"
     }
+  ],
+  "call_examples": [
+    {
+      "source_id": "CALL-101",
+      "related_request_id": "MSG-101",
+      "customer_id": "C-03",
+      "site_id": "S-04",
+      "channel": "Simulated phone call",
+      "received_at": "2026-12-10T10:20:00-05:00",
+      "scenario": "Alternate input for the same Cedar Duplex request. The demo records no audio.",
+      "turns": [
+        {"speaker": "Sam", "text": "Our washer won't drain. Could someone come by today?"},
+        {"speaker": "Alex", "text": "Which washer needs service, upstairs or basement? When will someone be home?"},
+        {"speaker": "Sam", "text": "It's the upstairs washer. I'm home from 3 p.m. today. I can send a photo of the model label later."}
+      ]
+    }
   ]
 }

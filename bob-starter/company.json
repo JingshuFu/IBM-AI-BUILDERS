@@ -4,6 +4,13 @@
     "id": "COMP-01",
     "name": "Maple Leaf Appliance Repair",
     "founder_note": "I used to handle every call and visit. Now Jamie has joined, and I want us both to see who owns each job and what still needs a call back.",
+    "founder_setup_answers": {
+      "service": "Residential appliance repair in Toronto",
+      "team_stage": "Owner with a first hire",
+      "request_channels": ["Phone", "SMS"],
+      "existing_records": "Customer addresses and service notes",
+      "handoff": "I confirm appointments. Jamie makes assigned visits and records the findings."
+    },
     "pinned_modules": ["technician_calendar"],
     "timezone": "America/Toronto",
     "demo_date": "2026-12-10",

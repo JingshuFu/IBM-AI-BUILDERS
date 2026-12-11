@@ -1,15 +1,24 @@
 # AI Workspace for Service Startups
 
 **IBM AI Builders Challenge – North America · AI for Business**  
-**Project stage:** Concept and prototype plan
+**Project stage** · Interactive preview with synthetic records and simulated agent responses. The Bob development brief specifies the next build, a local Streamlit application backed by SQLite with a configurable model provider. [Preview source](.previews/repair-workspace.html) · [Bob development brief](bob-starter/PROMPT.md)
 
-**We help founders set up their company's internal operations from their first customer to their first hire.** The founder builds a shared customer dataset, decides how work moves between people, and saves the team's know-how so a new employee can act on it. The first demo uses a residential repair startup in Toronto. Alex Morgan, who previously took every call and made every visit, is handing work to apprentice Jamie Lee.
+**We guide service founders through setting up operations before their first customer arrives.** Founders choose what to record, how a job moves between roles and which tools belong on their dashboard. As the company grows, employees and AI agents can use the same customer records and approved company knowledge. The demo follows Alex Morgan, a Toronto appliance repair founder, from setting up alone to handing work to apprentice Jamie Lee.
 
-The demo answers two questions. What can Alex organize and delegate as the team grows? How does one AI agent use the company's records to handle a specific request? We show Alex configuring a team procedure first, then open the **Repair Intake Agent** for a separate walkthrough of its input, lookup, follow-up question and output.
+The demo follows the founder through **Founder setup → Company dashboard → Repair Intake Agent → Team follow-up**. Alex decides how to run the company and what to delegate. The agent then handles a specific request using the records and rules Alex chose. An existing business can open its dashboard or the agent directly.
 
 At setup, the founder imports any existing customer spreadsheets and past service notes. AI proposes customer and job records for review against their sources. The founder also describes how a job moves from intake to delivery, or starts from a template. They can add, remove or reorder steps, choose what to capture and assign each step to a role. Confirmed job details build the company's dataset. Lessons the founder approves go into its knowledge base with the records that explain them.
 
 [Start with the English Bob prompt](bob-starter/PROMPT.md) · [中文项目说明](#中文项目说明) · [System overview](#the-company-dashboard) · [Prototype datasets](#datasets-for-the-first-prototype) · [Three-minute demo](#three-minute-demo-and-submission) · [US and Canadian market data (in Chinese)](MARKET_DATA.md)
+
+## Founder setup before the first customer
+
+| Founder’s step | What the founder takes into the next step |
+| --- | --- |
+| Describe the business | Alex enters “I repair household appliances in Toronto and handle calls and visits myself.” The guide suggests the jobs the company needs someone to do, including intake, field service and follow-up. Alex can own all three today and hand one over later. |
+| Decide what to record | The guide proposes a customer, service address, appliance, work order and source note. It explains why each matters. Two washers at one address need separate equipment records so the next person can tell which model a previous visit verified. Alex can edit the fields and start with empty records or import existing ones. |
+| Design the first workflow | Alex reviews a suggested sequence from first call to visit and follow-up. For each step, the founder chooses its owner, required fields and completion condition. Approving it saves a version the team can use. |
+| Choose a working dashboard | The guide suggests tools, agents and information based on the founder’s setup. Alex decides what to keep, saves the selection and opens the resulting workspace. A new workspace begins with empty lists and zero orders. Use the separate, labeled sample company to rehearse the later stage with Jamie and historical jobs. |
 
 ## How a founder hands work to a team
 
@@ -25,9 +34,9 @@ The intake coordinator can see the worker's update when the customer next calls.
 
 ## The company dashboard
 
-**Opening line for the demo** “When you start a company, you can keep the customers, the schedule and the way you work in your head. That gets harder with your first hire. Let’s see how Alex sets up the team’s work, then watch one AI agent handle a customer request using those same records.”
+**Opening line for the demo** “Before Alex takes the first repair call, what should the company be ready to record? Let’s set up Alex’s workspace, then follow a request that the first employee can take over.”
 
-Alex chooses which tools and figures to pin. The opening screen shows today's visits across households, unassigned orders, completions, staff schedules and follow-up tasks grouped by owner. Selecting a total opens its orders. From this dashboard, users can register a household and its equipment, arrange a repair visit, and follow up on field findings.
+In **Customize dashboard**, Alex can add, remove and reorder tools (technician calendar, property lookup), agent shortcuts (Repair Intake Agent) and information (order totals, team follow-ups). Alex can reopen the saved selection and revise it as the team grows. Removing a shortcut keeps the underlying records and direct access to the agent. In the sample company, selecting a total opens its orders. The same workspace supports conversational intake, address lookup and a chart of order activity.
 
 | From the dashboard | How it helps the team |
 | --- | --- |
@@ -39,7 +48,19 @@ Alex chooses which tools and figures to pin. The opening screen shows today's vi
 
 The management demo can run before any new message is processed. In **Team follow-ups**, Alex can open an existing task and its order. In **Company workflows**, Alex changes the rule on **Repair visit**. The separate **Post-visit follow-up** procedure (`FOLLOWUP-v1`) covers review after field work. To show the agent on its own, open the seeded SMS directly and use the current workflow even if the founder has not configured the photo rule.
 
-The initial dashboard counts saved orders. Optional tools can show revenue from dated payments, distance from actual trip logs, stock from inventory movements, and supplier offers with their price and date. Travel estimates used to plan visits are labeled separately from kilometres actually driven.
+The initial dashboard counts saved orders. During setup, the owner can see which additional tools need data. A module with no records shows an empty state and names the source it needs.
+
+### Features raised in the recorded discussion
+
+These landmarks refer to the December 10 discussion in *Clegg Rd 9*. Explore the sample paths alongside the main repair case. Each uses local records, so Alex can try out a decision before connecting the company to outside services.
+
+| Recording time | What to try with the sample company | What would need a live connection or pilot |
+| --- | --- | --- |
+| 01:40–02:05, 14:10–15:44 | Choose dashboard tools, agents and information. Use conversation for intake and address search for property records. In **Operating results**, find the CAD 240 collected and 18 km driven on Dec 10, then check the underlying payments and actual trips. | A pilot can import payment exports and trip logs from the company's tools. Estimates used for dispatch are a separate measure. |
+| 02:30–03:15, 09:30–10:27 | Look up Cedar Duplex and inspect its building year (1998), contractor, neighborhood, appliances and visit history. A similar case suggests a question to ask. The verified model and repair outcome stay attached to the original appliance. | Verify property and contractor data against sources the business is permitted to use and record the date of each observation. |
+| 04:23–05:15 | Open **Stock & supplier offers**. The sample company has two hose clamps. Compare offers and draft a purchase of four more at CAD 3.25 each, CAD 13 before tax. The two on hand remain available. | A purchasing integration could check current availability and submit an authorized order. |
+| 05:25–06:28 | Opt in to read the simulated call transcript or enter notes manually. Follow the notes through a reviewed order, a suggested slot and dispatch. The call and SMS describe the same service request. | Live calling and transcription require an opted-in phone connection. Scheduling integrations would need the team's real availability. |
+| 06:30–07:55, 13:20–14:15 | Set up company roles, a workflow and shared records before the first job. In **Agent catalog**, enable the simulated external **Sample Offer Reader** to read supplier offers and disable it again. The in-house Repair Intake Agent stays available. Inspect the proposed, unpriced monthly subscription. | Using a third-party API requires provider access. A paid platform subscription and its price are hypotheses to validate with founders. |
 
 ## Residential appliance repair demo
 
@@ -74,11 +95,12 @@ If reviewing a handoff becomes a repeatable task for an AI agent, the team could
 
 ## Datasets for the first prototype
 
-Start with one service company's records. These datasets supply context to the AI, capture the team's decisions and test the result. The proposed prototype uses an existing model. The starter package supplies [company records](bob-starter/company.json) and an [incoming SMS](bob-starter/inbox.json) in JSON. A pilot could import existing CSV tables and notes. The application will write confirmed results to SQLite.
+Start with one service company's records. The starter package supplies [company records](bob-starter/company.json), a [sample SMS and call](bob-starter/inbox.json) and [supplementary operating records](bob-starter/operations.json). All are synthetic. These datasets supply evidence to the agent, capture decisions and make outcomes checkable. The proposed Bob-built application will write confirmed results to SQLite.
 
 | Dataset | Source and key fields | Where it is used |
 | --- | --- | --- |
-| Company and workflow setup | A founder's description of the business, team roles and handoffs. Record company ID, local time zone and selected dashboard tools. For a follow-up rule, keep the workflow version, triggering event, condition, action and responsible person. | The founder edits Repair visit, chooses the follow-up owner and saves a new version. Earlier orders retain their original versions. |
+| Founder setup and dashboard choices | Business description, current team and roles, confirmed fields to capture, and the tools, agents and information selected for the homepage with their display order. Link the setup to a company ID, its timezone and a saved step. | Resume setup and reopen the founder’s chosen dashboard after restart. The new-company path begins with zero work orders. |
+| Company workflows | Keep the confirmed workflow version, ordered steps, required fields, responsible roles and completion conditions. For a follow-up rule, keep its trigger, condition, action and responsible person. | The founder edits Repair visit, chooses the follow-up owner and saves a new version. Earlier orders retain their original versions. |
 | Households, properties and appliances | From intake records and field notes, keep separate customer, property and appliance IDs, the service address, unit location, and each verified model with its source. | Open the property by address and see the correct unit's previous jobs and materials. Request a label photo when the model is missing. |
 | Source messages and notes | Customer texts, call notes, clarifications and technician reports. Keep the original text, source ID, timestamp, author role and spreadsheet row or message reference. Link the source to the relevant site or visit once confirmed. | AI extracts fields from evidence and flags omissions. Staff can open the exact record behind a suggestion or lesson. |
 | People, availability and travel | A staff roster, shift calendar, existing bookings and a small table of estimated travel minutes between sites. Keep technician ID, role, available time windows and expected visit duration. | Dispatch compares possible slots against shift limits, travel and existing assignments. The selected visit appears on the assigned technician’s calendar. |
@@ -90,14 +112,21 @@ Start with one service company's records. These datasets supply context to the A
 
 **AI and dashboard checks.** Keep expected answers separate from runtime inputs. The unqualified report should produce a symptom, a request to identify the washer and an open model field. After clarification, check that the order references the upstairs washer, preserves the 3 p.m. availability and records 3:30 p.m. only after dispatch. Compare Jamie's shift, prior appointment, travel and visit duration. Reopen the order and verify that the basement record retains its model and prior service history, duplicate confirmation creates no extra order, and each chart total matches its underlying orders. On a fresh independent agent run, confirmation creates an order under `VISIT-v1`. The photo stays pending on that order and no delegated photo task is generated. With the new rule enabled, confirmation also creates one photo task for the selected person. Reconfirming the same message or completing the visit preserves that task and its status. During a real handoff trial, measure time to a usable work order and calls back to the owner.
 
-**Optional data.** Add dated payment and trip entries if the dashboard will show actual receipts or distance. Tool or parts availability requires an inventory balance or movements. Supplier comparisons require product identifiers, dated offers, prices, currency and sources.
+| Supplemental records for the local demo | Link and check |
+| --- | --- |
+| Property context and comparable cases | Link the building year, contractor, area and comparable case to the relevant property and source. A case from another home can suggest a check. It cannot establish a fact about the current unit. |
+| Parts, inventory and supplier offers | Join inventory and offers by item. Compare prices using the offer’s date, units and currency. Save the chosen offer and quantity on the restock draft so a reviewer can check them. |
+| Example call and dispatch | Keep the call ID, consent status, speakers, source text, confirmed details and suggested appointment. Review the call notes before creating an order. Confirming the same request by SMS and phone should return the same order. |
+| Payments and trip logs | Sum dated receipts in CAD and actual trip distances in km for the selected day. An open work order contributes no receipt until a payment is recorded. Estimates in minutes belong to scheduling. |
+| Agent catalog and sample plans | Keep the provider and capabilities with each agent, plus the owner’s enabled selection and the proposed plan’s monthly cadence. Connecting the sample reader demonstrates read-only access. The subscription is unpriced. |
 
 ## What we need to build
 
-1. **Observe the founder and a first hire.** With a recent job, identify the information the employee needed, how they learned who owned the next action, and when they had to call the founder.
+1. **Walk through setup with a founder.** Start before their first customer. Verify that they can describe the service, confirm the suggested roles, fields and workflow, add and remove dashboard tools, and reopen their saved selection. With a first hire, check which records and responsibilities an employee needs to take a job over.
 2. **Make company management usable on its own.** Open Alex’s existing follow-up on `WO-003`, inspect its owner and source, then edit **Repair visit** (`VISIT-v1`) in **Company workflows**. Add the rule to assign missing model-label photos to Jamie (`TECH-02`) on confirmation. Save it as `VISIT-v2` and reopen it. Existing jobs stay on their recorded versions.
 3. **Make an agent run usable on its own.** Starting from the seeded company and `MSG-101`, open the Repair Intake Agent. Show the original text, cited records, clarification and editable work-order draft. Run with the original workflow as well as the saved rule. The person reviewing the order decides when to confirm it.
 4. **Verify the connection.** In the combined demo, confirm one job under `VISIT-v2`, then open the linked photo task from Jamie's follow-ups. The visit awaits its own dispatch decision. Check for duplicate orders and tasks on retry, check that completing the visit keeps outstanding tasks visible, and trace the records after restart and CSV export.
+5. **Test the other tools against the records.** Compare a similar property case with its source. Repeat a restock draft and verify the stock balance. Review a sample call, then confirm and dispatch one order. Recalculate daily cash and distance from underlying entries. Disable the external agent and check that the internal intake agent still opens. Real supplier orders, live calls and payments require separate integrations.
 
 During a pilot, measure founder setup time separately. For comparable handoffs, count calls to the founder and repeated entries, and time how long it takes to produce a usable order. Report the sample size with the observed results.
 
@@ -118,13 +147,13 @@ For the project page, save the actual prompt, the code change or test Bob helped
 
 ## Three-minute demo and submission
 
-Give the founder's management workflow and the individual agent 75 seconds each. Use the last 30 seconds to show how the agent's output fits the procedure the founder set up.
+Give the founder's management workflow and the individual agent 75 seconds each. Use the last 30 seconds for their handoff. The dashboard overview introduces the other tools. Property context, purchasing, phone intake, daily figures and the agent catalog each have an interactive sample path for a longer walkthrough.
 
 | Time | Screen | What to show |
 | --- | --- | --- |
-| 0:00–0:25 | **Founder at the dashboard** | Alex used to manage every visit alone. Now Alex and Jamie share the workload. Open Alex's existing follow-up on `WO-003`, then show the team calendar and pending work by owner. |
-| 0:25–0:50 | **Shared company records** | Open Cedar Duplex. Show the household, two appliances, a prior work order and the approved reminder it produced. Jamie can look these up without asking Alex what happened last time. |
-| 0:50–1:15 | **Delegate a step** | In **Company workflows**, Alex opens **Repair visit**, selects Jamie to request any missing model-label photo on confirmation, and saves the new version. Reopen it to show the saved owner. |
+| 0:00–0:25 | **Founder setup** | Show the start options. Open the labeled sample company and Alex’s guide. Review what to record from the first customer and how to share intake, visits and callbacks now that Jamie has joined. Approve the suggested steps and open the starting workflow. |
+| 0:25–0:50 | **Customize dashboard** | Alex adds Property lookup, moves Team follow-ups to the top, removes the calendar and saves. Reopen the dashboard and look up Cedar Duplex. The sample’s three counts stay at 3 / 1 / 1. |
+| 0:50–1:15 | **Delegate a step** | Open Alex’s existing callback on `WO-003`. In **Company workflows**, Alex opens **Repair visit**, selects Jamie to request any missing model-label photo on confirmation, and saves the new version. Reopen it to show the saved owner. |
 | 1:15–1:40 | **Agent input and lookup** | Open **Review with Repair Intake Agent** on the homeowner's SMS. Show the message beside the two equipment records, field note and intake reminder the agent retrieved. |
 | 1:40–2:10 | **Agent asks about missing details** | The SMS says the washer will not drain. Alex relays the agent's question and enters the homeowner's reply. The draft now identifies the upstairs washer and availability from 3 p.m. The model is still unknown. |
 | 2:10–2:30 | **Agent output and human approval** | Compare the draft with the reply. Alex confirms the order. Show its ID in the unassigned queue and the photo task assigned to Jamie by the saved company rule. |
@@ -144,11 +173,20 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 ## 中文项目说明
 
-**我们想帮助创业者从第一位客户起搭好公司的内部管理。** 老板可以逐步建立公司自己的客户数据集，决定一项工作怎样交给下一个人，把经验记下来，让第一位员工就能用上。首个演示采用多伦多的一家住宅维修创业公司。过去每通电话、每次上门都靠 Alex 自己，现在他要把一部分工作交给学徒 Jamie。
+**我们帮助服务型创业者在第一位客户到来前，把公司怎样运转想清楚、搭起来。** 创始人决定从第一天记录什么、每一步归谁、哪些工具值得放上首页。等第一位员工加入，人和 AI 都能使用同一份客户资料和公司确认过的经验。演示跟随多伦多的家电维修创业者 Alex Morgan，从独自开业到把工作交给学徒 Jamie Lee。
 
-演示回答两个问题。作为创始人，Alex 怎样组织公司的工作，让员工知道接下来该做什么？公司收到一条具体的客户消息时，一个 AI Agent 又怎样利用这些资料把任务办好？先看老板配置团队流程，再单独打开 **Repair Intake Agent（报修接单助手）**，看它接收输入、查资料、提出追问和交付结果。
+演示按 **创业引导 → 公司 Dashboard → 报修接单助手 → 团队跟进** 展开。先看 Alex 怎样搭建自己的公司工作台，再看一个 Agent 怎样按 Alex 定下的规则处理一条具体报修。已有团队也能直接进入 Dashboard 或单独打开 Agent。
 
-项目目前处于概念和原型规划阶段。[给 Bob 的英文开发指令](bob-starter/PROMPT.md) · [中文翻译](bob-starter/PROMPT.zh-CN.md) · [公司 Dashboard 全景](#公司-dashboard-全景) · [第一版数据集清单](#第一版需要哪些数据集) · [三分钟完整演示](#三分钟完整演示) · [美国与加拿大市场数据](MARKET_DATA.md)
+目前可在交互预览中使用模拟公司资料，体验创业引导、工作台和接单助手的预设回应。给 Bob 的开发指令面向下一步可运行的 Streamlit 应用，采用 SQLite 存储并可配置真实模型。[预览源文件](.previews/repair-workspace.html) · [Bob 英文开发指令](bob-starter/PROMPT.md) · [中文翻译](bob-starter/PROMPT.zh-CN.md) · [公司 Dashboard 全景](#公司-dashboard-全景) · [第一版数据集清单](#第一版需要哪些数据集) · [三分钟完整演示](#三分钟完整演示) · [美国与加拿大市场数据](MARKET_DATA.md)
+
+### 第一位客户来之前，怎样开始
+
+| 老板走到哪一步 | 这一步交付什么 |
+| --- | --- |
+| 描述业务 | Alex 填写“我在多伦多做住宅家电维修，电话和上门都由我负责”。系统引导他认出接单、现场维修、跟进这几项职责。开业时可以一人兼任，招人后再移交。 |
+| 决定从第一天记什么 | AI 建议分别建住户、地址、设备、工单和原始服务笔记，并解释用途。例如同一地址有两台洗衣机，分别建档，第二次接单的人才能知道上次查过的是哪一台。老板可调整字段，从空表开始，也可导入旧资料。 |
+| 搭第一套工作流程 | AI 按业务描述拟出从接电话、上门到完工跟进的顺序。Alex 为每一步选择负责人、需记录的信息和完成条件，确认后保存成公司自己的流程版本。 |
+| 配置首页，开始营业 | 引导页按公司情况推荐可用工具、Agent 和经营信息。Alex 确认选择后进入自己的工作台。空白公司从零张工单起步。演示转到招人后的阶段时，明确切换到带历史业务的样例公司。 |
 
 ### 从一个人接单，到团队共用一张工单
 
@@ -164,9 +202,9 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 ### 公司 Dashboard 全景
 
-**演示开场白**　“刚创业时，客户是谁、活怎么干、做完要跟进什么，老板一个人记得住。等第一个员工加入，这些事情怎么交出去？我们先看 Alex 怎样安排团队的工作，再打开一个 AI 助手，看它怎样用公司的资料处理一条客户请求。”
+**演示开场白**　“第一通报修电话来之前，Alex 应该先准备记录什么？我们一起把工作台搭出来，再看第一位员工怎样接过一张工单。”
 
-老板 Alex 按公司的需要，把常用工具和指标固定到首页。第一屏展示各住户今天的预约、待派工单、已完工单、两位员工的日程，以及按负责人列出的跟进待办。点开数字能查回对应工单。演示从这里串起客户与设备建档、上门维修、完工跟进三套流程。
+在 **Customize dashboard** 中，老板可添加、移除和调整首页项目的顺序。可选项包括工具（技师日历、住宅查询）、Agent 快捷入口（报修接单助手）和经营信息（单量、团队待办）。保存后重新打开，公司仍看到自己的布局。移除首页快捷入口会保留原始数据，员工仍可单独打开 Agent。样例公司既能对话接单，也能输入地址查询、从单量图表点进底层工单。
 
 | 从首页打开什么 | 怎样帮助团队做事 |
 | --- | --- |
@@ -178,7 +216,19 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 即使还没接到新报修，老板也可以演示内部管理。在「团队待办」可以查看已有任务及其原单，在「公司流程」编辑「上门维修」规则。「完工跟进」（`FOLLOWUP-v1`）另用于现场工作后的复盘。要单独演示 Agent，可以直接打开样例短信，按当时有效的流程处理。
 
-首屏单量按已保存的工单编号计算。收入、实驶里程、备件库存和供应商优惠是可以另行选用的模块，各自需要带日期的收款记录、实际行程、库存变动或供应商报价。用于排班的预计车程在画面上单独标明。
+首屏单量按已保存的工单编号计算。老板配置首页时可以了解扩展工具各需要什么数据。模块尚无记录时显示空白状态，并说明从哪里补起。
+
+### 讨论录音中的功能和开发范围
+
+下表时间对应 12 月 10 日的《Clegg Rd 9》。除了完整报修案例，各条路径都用本地样例演示。老板可以先看清每个功能怎样运作，再决定是否连接公司的实际工具。
+
+| 录音时间 | 样例公司里可以怎样体验 | 实际接入或试点需要什么 |
+| --- | --- | --- |
+| 01:40–02:05、14:10–15:44 | 自选首页工具、Agent 和经营信息。对话接单，输入地址查资料，打开 **Operating results**，核对 12 月 10 日实收的 240 加元和实际行驶的 18 公里，点开收款与行程明细。 | 试点可从公司的收款工具和行程日志导入数据。排班使用的预计车程单独保存。 |
+| 02:30–03:15、09:30–10:27 | 查 Cedar Duplex 的建筑年份（1998 年）、承包商、社区、设备和历史维修。附近相似案例可提示这次该问什么，上次核实的型号和维修结论仍关联到当时的设备。 | 核实住宅和承包商资料的使用权限、来源及记录日期。 |
+| 04:23–05:15 | 打开 **Stock & supplier offers**，看到库存里有 2 个软管卡箍。比较不同供应商的报价，按每个 3.25 加元拟购 4 个，草稿税前合计 13 加元。此时手头仍是 2 个。 | 接入供应商后可核对实时供货情况、提交经授权的订单。 |
+| 05:25–06:28 | 主动选择显示模拟通话的逐句记录，也可以手记。复核笔记、工单和建议时段，再派给技师。示例电话和短信用于同一项报修。 | 实时通话与转写需要经同意的电话接入，实际预约需要读取团队真实班表。 |
+| 06:30–07:55、13:20–14:15 | 在首单前设好岗位、协作流程、数据和知识库。在 **Agent catalog** 中启用模拟第三方 **Sample Offer Reader** 查供应商报价，再关闭它。内部接单助手始终可用。老板还能查看尚未定价的平台月度订阅设想。 | 真实第三方 Agent 需要供应商接口及相应权限。按月订阅的意愿和可接受价格需要向创业者验证。 |
 
 ### 住宅家电维修演示
 
@@ -213,11 +263,12 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 ### 第一版需要哪些数据集
 
-先准备一家服务公司的资料。第一版使用已有模型，这些数据用来给 AI 提供业务依据、记录员工的决定、检验运行结果。Bob 启动包以 JSON 提供[公司业务数据](bob-starter/company.json)和[客户报修短信](bob-starter/inbox.json)。实际试点可以导入已有的 CSV 和笔记，由应用把确认结果写入 SQLite。
+启动包提供一家虚构公司的[公司档案](bob-starter/company.json)、[客户短信和模拟电话](bob-starter/inbox.json)和[补充经营记录](bob-starter/operations.json)。这些样例用来给 AI 提供可追溯的依据，并检验建议与实际记录是否一致。规划中的 Bob 应用会把员工确认后的结果写入 SQLite。
 
 | 数据集 | 去哪里拿、要留哪些字段 | 用在哪个画面或流程 |
 | --- | --- | --- |
-| 公司与流程配置 | 请老板口述业务、岗位和交接方式。记录公司编号、当地时区、首页选用的工具。对跟进规则记录流程版本、触发事件、适用条件、动作和负责人。 | 老板编辑「上门维修」流程，选择跟进人并保存新版本。已有工单保留开单时使用的规则。 |
+| 创业引导与首页偏好 | 保存业务描述、团队现状和岗位、老板确认的记录字段、选中的工具、Agent、指标及排列顺序。关联公司编号、当地时区和引导进度。 | 中途退出后继续引导，重启后打开自己配置的首页。全新公司的工单数从零起步。 |
+| 公司流程 | 保存公司确认的流程版本、步骤顺序、必填字段、负责岗位和完成条件。跟进规则还需要触发条件、动作和负责人。 | 老板编辑「上门维修」流程，选择跟进人并保存新版本。已有工单保留开单时使用的规则。 |
 | 住户、住宅与设备 | 从客户资料和现场记录整理。住户、住宅、设备分别编号，保存地址、设备所在楼层或位置，以及核实过的型号及其来源。 | 输入地址查到具体设备的历史工单和用料记录。缺少型号时，提出补充铭牌照片的请求。 |
 | 原始消息与服务笔记 | 收集住户短信、通话笔记、补充答复和维修人员的现场记录。保留原文、来源编号、时间、记录人岗位和表格行号或消息编号。核实后关联到具体地点或工单。 | AI 据此提取字段、标出缺项。员工可以点回原文，判断一条建议或经验有没有依据。 |
 | 人员、班表与路程 | 从员工名册、排班表和已有预约中取数。准备维修人员编号、岗位、可工作时段、预计服务时长，以及住宅之间的预计路程分钟数。 | 排班时根据班次、已接任务和路程找出可用时段。老板确认派工后，预约进入相应员工的日程。 |
@@ -229,14 +280,21 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 **AI 和 Dashboard 怎样验收。** 将人工核对表与模型输入分开。仅凭初始短信，应提取客户报告的现象，追问是哪台洗衣机，把型号留待核实。补充答复后分别核对楼上设备、住户三点起在家，以及老板派工后确认的三点半预约。核查学徒班次、上一单结束时间、车程和预计服务时长。重新打开工单，确认地下室设备的型号和历史记录仍属于原设备，重复确认同一消息只生成一单，图表数字与明细一致。从初始数据单独演示 Agent 时，确认的工单使用 `VISIT-v1`，照片记为待补，系统暂不生成委派给员工的照片待办。老板启用新版后，同一次确认还会为指定负责人生成一条补照片待办。重复确认或将上门标为完工，都应保留原待办及其状态。实际走查另行记录交接耗时和学徒打电话问老板的次数。
 
-**按展示功能增补的数据。** 当日实收和实驶里程需要带日期的收款与行程记录。耗材或工具库存需要库存余额或出入库记录。比较供应商优惠时，再补产品编号、报价日期、金额、币种及来源。
+| 本地演示的补充资料 | 关联与核对方法 |
+| --- | --- |
+| 住宅信息与相似案例 | 把建造年份、承包商、社区和参考案例关联到相关住宅和来源。其他住户的案例用来建议检查什么，当前设备的事实仍要核实。 |
+| 工具、配件、库存及供应商报价 | 按品项编号关联库存和报价，按报价日期、单位和币种比较。补货草稿记录所选报价和采购数量，以便复核。 |
+| 模拟电话和派工 | 保留通话编号、记录同意状态、说话人、原文、确认后的业务信息及建议预约。人工复核后确认工单。通过电话和短信确认同一报修时，应定位到同一张工单。 |
+| 收款与实际行程 | 按当地日期合计加元实收和实际行驶公里数。开了工单且尚未收款时，账上没有相应收入记录。排班用的预计分钟数单独保存。 |
+| Agent 目录与示例月费方案 | 每个 Agent 记录提供方、能力及启用状态。示例报价助手只有读取权限。产品方案记录拟议中的月度订阅周期，价格尚未确定。 |
 
 ### 团队要完成的工作
 
-1. **观察创始人怎样交出工作。** 请老板和第一位员工复盘最近一单。员工需要哪些信息、怎样知道下一步归谁、什么时候还要打电话问老板？
+1. **陪创业者走一遍开业准备。** 在第一位客户到来前，检验老板能否描述服务、确认建议的岗位、字段和流程、添加或移除首页工具并重新打开保存的布局。再请第一位员工接手一单，核实他需要哪些资料和分工信息。
 2. **单独跑通内部管理。** 打开 Alex 已有的 `WO-003` 待办，核对负责人和原单。进入「公司流程」，编辑「上门维修」`VISIT-v1`，设置新单确认时若缺铭牌照片则交 Jamie（`TECH-02`）跟进。保存为 `VISIT-v2` 并重新打开，核实原有工单仍关联旧版本。
 3. **单独跑通 Agent。** 从初始数据和短信 `MSG-101` 开始，展示客户原话、引用记录、追问和可编辑的草稿。分别在原流程和已配置规则的条件下试办，由接单员决定何时确认。
 4. **核实两个演示的交接。** 按 `VISIT-v2` 确认新单后，从 Jamie 的待办打开补照片事项和原工单。上门仍由 Alex 另行派工。检查重复确认后工单与待办的数量、完工后尚待补的照片、重启后的关联以及 CSV 导出的可追溯性。
+5. **逐项核对经营工具。** 从相似住宅案例回到来源。重复操作补货草稿并核对库存。审核一次模拟来电，再确认工单并派工。用收款、行程明细复算当天指标。关闭外部 Agent 后，检查内部接单助手仍可打开。真实采购、电话与扣款另需接入服务商。
 
 试点时单独记录老板配置流程的耗时。用同类交接比较补问老板的次数、重复录入的次数，以及拿到可开工工单要多久。记录样本数和实际观察结果。
 
@@ -257,13 +315,13 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 ### 三分钟完整演示
 
-前 75 秒从创始人的角度演示公司内部管理，接下来的 75 秒单独演示一个 Agent，最后 30 秒看助手的产出怎样进入老板刚配置的团队流程。
+前 75 秒从创始人的角度演示公司内部管理，接下来的 75 秒单独演示一个 Agent，最后 30 秒看两者怎样交接。讲解 Dashboard 时展示其他工具的入口。住宅背景、采购、电话接单、每日经营指标和 Agent 目录都可在更长的演示中逐项打开操作。
 
 | 时间 | 画面 | 想让观众看到什么 |
 | --- | --- | --- |
-| 0:00–0:25 | **创始人的工作台** | Alex 过去独自跑完每一单，现在要和 Jamie 分工。从首页打开 Alex 在 `WO-003` 上已有的待办，再查看团队日程和按负责人列出的任务。 |
-| 0:25–0:50 | **公司怎样留下数据和经验** | 打开 Cedar Duplex 的住宅档案，看两台设备、上次的维修记录和由此产生的接单提醒。Jamie 能自己查到师傅上次做过什么。 |
-| 0:50–1:15 | **老板亲自分工** | Alex 从「公司流程」打开「上门维修」，指定新工单确认后由 Jamie 索取缺少的铭牌照片。保存并重新打开新版，让观众看见这一步归谁负责。 |
+| 0:00–0:25 | **创业引导** | 展示新建与打开样例两个入口。进入标注了“样例公司”的 Alex 创业引导，核对该从第一位客户开始记录什么、招到 Jamie 后接单、上门和回电应该怎样分工。确认建议的步骤并打开首个流程。 |
+| 0:25–0:50 | **定制 Dashboard** | Alex 添加住宅查询，把团队待办移到首位，移除首页日历并保存。重新打开首页，查找 Cedar Duplex。样例公司的三项指标仍为 3、1、1。 |
+| 0:50–1:15 | **老板亲自分工** | 打开 Alex 在 `WO-003` 上已有的回电待办。再从「公司流程」打开「上门维修」，指定新工单确认后由 Jamie 索取缺少的铭牌照片。保存并重新打开新版，让观众看见这一步归谁负责。 |
 | 1:15–1:40 | **Agent 接收输入、查找依据** | 在住户短信旁打开 **Review with Repair Intake Agent**，并排展示客户原话、助手查到的两台设备、上次维修记录和接单提醒。 |
 | 1:40–2:10 | **Agent 提出追问** | 客户只说洗衣机不排水。Alex 按助手的提示追问，录入客户答复。观众看到草稿更新为“楼上洗衣机、下午三点起有人在家”，型号仍待核实。 |
 | 2:10–2:30 | **Agent 交付草稿，员工确认** | Alex 对照答复确认工单。待派列表出现新工单编号，Jamie 名下出现由公司规则生成的补照片任务。 |

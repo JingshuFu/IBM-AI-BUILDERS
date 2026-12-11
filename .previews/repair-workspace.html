@@ -1,0 +1,1224 @@
+<section id="maple-repair-preview" lang="en" aria-label="Maple Leaf Appliance Repair interactive preview">
+  <style>
+    #maple-repair-preview {
+      --paper: light-dark(#f8f8f3,#19211f); --panel: light-dark(#ffffff,#212b28);
+      --ink: light-dark(#172b25,#edf4ee); --sub: light-dark(#4f635b,#b5c7bf);
+      --line: light-dark(#d6dfd7,#42534c); --pine: light-dark(#205340,#aed9bc);
+      --on-pine: light-dark(#fff,#102d22); --wash: light-dark(#e8f1e8,#2c4035);
+      width: 100%; background: var(--paper); color: var(--ink); container-type: inline-size;
+      font: 400 14px/1.48 "DM Sans",system-ui,sans-serif; text-align: left;
+    }
+    #maple-repair-preview * { box-sizing: border-box; }
+    #maple-repair-preview [hidden] { display: none !important; }
+    #maple-repair-preview :is(h2,h3,p,blockquote,dl,dd) { margin: 0; }
+    #maple-repair-preview .mast { padding: 20px 6% 13px; background: var(--panel); }
+    #maple-repair-preview .brand { font: 600 clamp(17px,2.6cqw,23px)/1.3 Georgia,serif; }
+    #maple-repair-preview .scope { color: var(--sub); font-size: 12px; margin-top: 2px; }
+    #maple-repair-preview nav { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 6%; border-bottom: 1px solid var(--line); background: var(--panel); }
+    #maple-repair-preview button { font: inherit; color: inherit; background: none; border: 0; }
+    #maple-repair-preview nav button { padding: 11px 9px; font-weight: 600; border-bottom: 3px solid transparent; color: var(--sub); }
+    #maple-repair-preview nav button[aria-pressed="true"] { color: var(--pine); border-color: var(--pine); }
+    #maple-repair-preview .page { padding: 23px 6% 25px; }
+    #maple-repair-preview h2 { font: 500 clamp(26px,4.5cqw,38px)/1.13 Georgia,serif; letter-spacing: -.025em; }
+    #maple-repair-preview h3 { font-size: 16px; line-height: 1.35; font-weight: 650; }
+    #maple-repair-preview .context { color: var(--sub); font-size: 12px; margin: 4px 0 16px; }
+    #maple-repair-preview .metric summary { font-size:14px; }
+    #maple-repair-preview .metric strong { display:block; font-size:29px; line-height:1.2; font-weight:500; font-variant-numeric:tabular-nums; }
+    #maple-repair-preview .cols { display: grid; grid-template-columns: minmax(0,1.27fr) minmax(0,1fr); align-items: start; gap: 22px; }
+    #maple-repair-preview .stack { display: grid; gap: 16px; }
+    #maple-repair-preview .entry { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    #maple-repair-preview .entry small,#maple-repair-preview .hint { color: var(--sub); }
+    #maple-repair-preview .entry small { display: block; font-size: 12px; }
+    #maple-repair-preview .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 15px; }
+    #maple-repair-preview .rule { background: var(--wash); }
+    #maple-repair-preview .box p { margin-top: 6px; }
+    #maple-repair-preview .action { display: inline-block; min-height: 38px; margin-top: 11px; padding: 8px 13px; background: var(--pine); color: var(--on-pine); font-weight: 600; font-size: 13px; border-radius: 5px; }
+    #maple-repair-preview .meta { color: var(--sub); font-size: 12px; }
+    #maple-repair-preview blockquote { border-left: 3px solid var(--pine); padding-left: 12px; margin-top: 7px; font: 500 18px/1.4 Georgia,serif; }
+    #maple-repair-preview .draft { margin-top: 10px; }
+    #maple-repair-preview .draft div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+    #maple-repair-preview .draft dt { color: var(--sub); }
+    #maple-repair-preview .draft dd { text-align: right; }
+    #maple-repair-preview .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    #maple-repair-preview .board { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(245px,100%),1fr)); gap: 14px; align-items:start; }
+    #maple-repair-preview .board > section { height:100%; }
+    #maple-repair-preview .field { display:grid; gap:4px; margin:10px 0; font-weight:600; }
+    #maple-repair-preview select { max-width:100%; width:100%; min-height:38px; padding:4px 8px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px; font:inherit; }
+    #maple-repair-preview ol { padding-left:22px; margin:10px 0; }
+    #maple-repair-preview li { margin-block:7px; }
+    #maple-repair-preview .settings { padding:11px 0 16px; border-top:1px solid var(--line); }
+    #maple-repair-preview summary { font-weight:650; color:var(--pine); }
+    #maple-repair-preview .option { display:flex; gap:8px; align-items:center; min-height:36px; }
+    #maple-repair-preview input { accent-color:var(--pine); }
+    #maple-repair-preview .up { border:1px solid var(--line); background:var(--panel); padding:3px 8px; border-radius:4px; margin-left:auto; color:var(--pine); }
+    #maple-repair-preview .up:disabled { visibility:hidden; }
+    #maple-repair-preview .prefs { max-width:480px; }
+    #maple-repair-preview .outline { display:inline-block; margin:5px 4px 3px 0; padding:7px 10px; border:1px solid var(--line); border-radius:5px; background:var(--panel); color:var(--pine); }
+    #maple-repair-preview :is(input[type="text"],textarea) { width:100%; min-height:36px; font:inherit; color:var(--ink); padding:7px; background:var(--panel); border:1px solid var(--line); border-radius:5px; }
+    #maple-repair-preview textarea { resize:vertical; min-height:65px; }
+    #maple-repair-preview .first-run { margin:12px 0; padding:12px 0; border-block:1px solid var(--line); }
+    #maple-repair-preview .directory { margin-bottom:15px; }
+    #maple-repair-preview .workspace-actions { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:6px 0; }
+    #maple-repair-preview .pinned-note { color:var(--pine); font-weight:600; }
+    @container (max-width:620px) { #maple-repair-preview .cols { grid-template-columns: 1fr; gap: 16px; } }
+    @container (max-width:390px) {
+      #maple-repair-preview :is(.mast,nav,.page) { padding-inline: 12px; }
+      #maple-repair-preview nav button { font-size: 13px; padding-inline: 5px; }
+    }
+    @media (pointer:coarse) { #maple-repair-preview button { min-height: 44px; } }
+  </style>
+  <header class="mast">
+    <div class="brand" id="maple-brand">Maple Leaf Appliance Repair</div>
+    <div class="scope" id="maple-scope">Toronto · Interactive preview with sample data</div>
+  </header>
+  <nav aria-label="Workspace">
+    <button type="button" id="maple-guide" aria-controls="maple-launch" aria-pressed="true">Founder guide</button>
+    <button type="button" id="maple-home" aria-controls="maple-operations" aria-pressed="false">Company dashboard</button>
+    <button type="button" id="maple-agent" aria-controls="maple-intake" aria-pressed="false">Repair Intake Agent</button>
+  </nav>
+  <section class="page" id="maple-launch" aria-labelledby="maple-guide">
+    <h2>Set up your repair business</h2><p class="context">Founder guide · Choose a fresh workspace or explore the Toronto sample company.</p>
+    <div class="workspace-actions">
+      <button type="button" class="outline" id="maple-blank-start">Start a blank workspace</button>
+      <button type="button" class="outline" id="maple-sample-start">Open Toronto sample company</button>
+    </div>
+    <section class="box first-run" id="maple-foundation" hidden>
+      <h3>Build your first company workflow</h3>
+      <form id="maple-foundation-form">
+        <label class="field">Company name<input type="text" id="maple-new-name" maxlength="60" required placeholder="Your demo repair business"></label>
+        <label class="field">Service you offer<input type="text" id="maple-new-service" maxlength="90" required placeholder="Residential appliance repair"></label>
+        <label class="field">Who handles booking and visits?
+          <select id="maple-new-team"><option value="solo">I handle everything</option><option value="team">I book appointments and a technician visits</option></select>
+        </label>
+        <label class="field">Where will new requests arrive?
+          <select id="maple-new-channel"><option>Phone</option><option>SMS</option><option>Email</option></select>
+        </label>
+        <label class="field">Your workflow steps in order<textarea id="maple-new-flow" maxlength="420" required></textarea></label>
+        <p class="meta">Guided template · Edit these steps before saving. Use fictional customer information in this preview.</p>
+        <button type="submit" class="action">Save setup and open my dashboard</button>
+      </form>
+    </section>
+    <div id="maple-sample-guide">
+    <div class="cols">
+      <section class="box">
+        <h3>Your starting point</h3>
+        <label class="field">What are you setting up for?
+          <select id="maple-priority"><option value="first">My first customer</option><option value="hire">Handing work to my first hire</option></select>
+        </label>
+        <label class="field">Where are the records today?
+          <select id="maple-records"><option value="blank">Starting with a blank file</option><option value="sheet">A spreadsheet and service notes</option></select>
+        </label>
+      </section>
+      <section class="box rule"><h3>Your suggested setup plan</h3>
+        <ol><li id="maple-plan-data"></li><li id="maple-plan-work"></li><li id="maple-plan-view"></li></ol>
+        <p class="meta">Preview the plan with the Toronto sample company.</p>
+        <button class="action" id="maple-apply" type="button">Use this plan &amp; open dashboard</button>
+      </section>
+    </div>
+    </div>
+  </section>
+  <section class="page" id="maple-operations" aria-labelledby="maple-home" hidden>
+    <h2>Team operations</h2><p class="context" id="maple-context">Thursday, December 10 · Alex Morgan, owner</p>
+    <details class="settings" id="maple-settings"><summary>Customize dashboard</summary>
+      <div class="prefs"><p class="meta">Choose which tools, shortcuts and figures appear, then move your priorities up.</p>
+        <div id="maple-picks"></div>
+        <button type="button" class="action" id="maple-save-layout">Save dashboard</button>
+      </div>
+    </details>
+    <details class="directory" id="maple-directory"><summary>All workspace tools</summary><div id="maple-tool-list" class="workspace-actions"></div></details>
+    <div id="maple-tool-view" hidden><button class="outline" id="maple-back-board" type="button">Back to my dashboard</button></div>
+    <section class="box first-run" id="maple-startup-records" hidden>
+      <h3 id="maple-fresh-title">First customer setup</h3>
+      <p class="meta" id="maple-fresh-stats"></p><p id="maple-fresh-steps"></p>
+      <details><summary>Add a household and appliance</summary>
+        <form id="maple-create-customer">
+          <label class="field">Fictional household name<input type="text" id="maple-new-customer" maxlength="64" required></label>
+          <label class="field">Fictional service address<input type="text" id="maple-new-address" maxlength="96" required></label>
+          <label class="field">Appliance and room<input type="text" id="maple-new-unit" maxlength="80" placeholder="Washer, upstairs" required></label>
+          <button class="action" type="submit">Save customer record</button>
+        </form>
+      </details>
+      <details><summary>Import customer records</summary>
+        <label class="field">CSV rows · Household, address, appliance<textarea id="maple-import-rows" maxlength="2400">household,address,appliance
+Rowan Home,1 Demo Lane,Kitchen fridge
+Rowan Home,1 Demo Lane,Kitchen fridge</textarea></label>
+        <label class="field">Source note shared by these rows<textarea id="maple-import-note" maxlength="100">Founder’s sample service note: kitchen fridge at 1 Demo Lane.</textarea></label>
+        <button id="maple-review-import" class="outline" type="button">Review proposed matches</button>
+        <p id="maple-import-review" aria-live="polite"></p>
+        <button id="maple-import" class="outline" type="button" hidden>Confirm reviewed rows</button>
+      </details>
+      <p class="pinned-note" id="maple-record-result" aria-live="polite"></p>
+      <div class="entry" id="maple-fresh-list"></div>
+      <details><summary>Export linked customer records</summary><label class="field">CSV with stable IDs and source notes<textarea id="maple-export" readonly></textarea></label></details>
+    </section>
+    <p class="meta" id="maple-empty" hidden>Your dashboard is empty. Open Customize dashboard to add a tool.</p>
+    <div class="board" id="maple-fresh-board" hidden></div>
+    <div class="board" id="maple-board">
+        <details class="box metric" id="maple-visits"><summary>Today’s visits<strong id="maple-total">3</strong></summary><p id="maple-today-orders"></p></details>
+        <details class="box metric" id="maple-unassigned"><summary>Unassigned work orders<strong id="maple-queue">1</strong></summary><p id="maple-queue-orders"></p></details>
+        <details class="box metric" id="maple-finished"><summary>Completed today<strong id="maple-complete">1</strong></summary><p id="maple-done-orders"></p></details>
+        <section class="box" id="maple-calendar"><h3>Technician calendar</h3>
+          <div class="entry">08:00 · Willow House<small>Alex Morgan · Completed</small></div>
+          <div class="entry">13:00 · Ash Townhouse<small>Jamie Lee · Scheduled</small></div>
+          <div class="entry" id="maple-visit" hidden>15:30 · Cedar Duplex<small id="maple-visit-state"></small></div>
+        </section>
+        <section class="box" id="maple-tasks"><h3>Team follow-ups</h3>
+          <div class="entry">Confirm access at Birch Bungalow<small>Alex Morgan · Open · WO-003</small></div>
+          <div class="entry" id="maple-followup">Jamie Lee has no open follow-ups.</div>
+        </section>
+        <section class="box rule" id="maple-workflow"><h3>Repair visit workflow</h3>
+          <p class="meta" id="maple-version">Current version · VISIT-v1</p>
+          <p id="maple-rule-copy">Choose who follows up when a new work order is missing a model-label photo.</p>
+          <label class="field" id="maple-choose-owner">Follow-up owner
+            <select id="maple-owner"><option value="Jamie">Jamie Lee · Apprentice</option><option value="Alex">Alex Morgan · Owner</option></select>
+          </label>
+          <button type="button" class="action" id="maple-save-rule">Assign photo follow-ups to Jamie</button>
+        </section>
+        <section class="box" id="maple-knowledge"><h3>Company knowledge</h3>
+          <p id="maple-existing-kb">Confirm the floor before looking up a Cedar Duplex washer.</p>
+          <p class="meta" id="maple-kb-source">Approved reminder KB-01 · NOTE-01 / WO-004</p>
+          <p id="maple-kb-draft"></p>
+          <button class="outline" id="maple-approve-kb" type="button" hidden>Approve field reminder</button>
+        </section>
+        <section class="box" id="maple-shortcut"><h3 id="maple-request-title">Incoming request</h3>
+          <p>Cedar Duplex · Washer won’t drain</p>
+          <p class="meta" id="maple-dispatch-note">Sam Patel · Awaiting review</p>
+          <label class="field" id="maple-book-options" hidden>Suggested visit times · Jamie Lee
+            <select id="maple-slot"></select>
+          </label>
+          <button type="button" class="action" id="maple-dispatch">Review with agent</button>
+        </section>
+        <section class="box" id="maple-lookup"><h3>Property lookup</h3>
+          <label class="field">Service address
+            <select id="maple-address"><option value="cedar">48 Demo Cedar Lane</option><option value="birch">36 Demo Birch Lane</option></select>
+          </label>
+          <p id="maple-property-data"></p>
+          <p class="meta" id="maple-property-source"></p>
+        </section>
+<section class="box" id="maple-stock">
+  <h3>Stock &amp; supplier offers</h3>
+  <p class="meta">Van inventory · Dated sample pickup quotes</p>
+  <div data-expanded="populated">
+    <label class="field">Part or tool<select id="maple-sku"></select></label>
+    <p id="maple-balance"></p>
+    <details><summary>Stock movements &amp; quotes</summary><div id="maple-stock-sources"></div></details>
+    <details><summary>Prepare a reorder</summary>
+      <label class="field">Supplier quote<select id="maple-offer"></select></label>
+      <label class="field">Quantity<input id="maple-order-qty" type="number" min="1" max="999" step="1" inputmode="numeric" required></label>
+      <p id="maple-order-total" aria-live="polite"></p>
+      <button class="action" id="maple-order-draft" type="button">Save reorder draft</button>
+      <p class="meta" id="maple-saved-order"></p>
+    </details>
+  </div>
+  <p data-expanded="empty" hidden>Record an opening count and a dated supplier quote to compare stock and prices.</p>
+</section>
+<section class="box" id="maple-results">
+  <h3>Operating results</h3><p class="meta">Sample company ledger · Toronto</p>
+  <div data-expanded="populated">
+    <label class="field">Measure<select id="maple-measure"><option value="receipts">Collected payments (CAD)</option><option value="trips">Actual driving distance (km)</option></select></label>
+    <div id="maple-result-chart" aria-label="Daily totals"></div>
+    <details><summary>Inspect underlying records</summary>
+      <label class="field">Ledger date<select id="maple-ledger-day"></select></label>
+      <div id="maple-ledger-rows"></div>
+    </details>
+  </div>
+  <p data-expanded="empty" hidden>Record a payment or a completed trip to see daily totals.</p>
+</section>
+<section class="box" id="maple-catalog">
+  <h3>Agent catalog</h3><p class="meta">Workspace tools and demo connectors</p>
+  <div data-expanded="populated">
+    <p><strong id="maple-internal-name"></strong></p><p class="meta" id="maple-internal-scope"></p>
+    <button class="action" id="maple-open-intake" type="button">Open intake</button>
+    <details><summary>Third-party connector</summary>
+      <p><strong id="maple-external-name"></strong></p><p class="meta" id="maple-external-scope"></p>
+      <button class="action" id="maple-connect-offers" type="button">Connect sample reader</button>
+      <div id="maple-reader" hidden>
+        <label class="field">Compare offers for<select id="maple-reader-product"></select></label>
+        <p id="maple-reader-output"></p>
+      </div>
+    </details>
+  </div>
+  <p data-expanded="empty" hidden>Open the sample company to try the in-house agent and the simulated third-party connector.</p>
+  <details><summary>Monthly platform plan</summary><p id="maple-plan-concept"></p></details>
+</section>
+<template id="maple-context-template">
+  <details id="maple-research">
+    <summary>Building details &amp; similar cases</summary><div id="maple-property-evidence"></div>
+  </details>
+</template>
+<style>
+  #maple-repair-preview :is(#maple-stock,#maple-results,#maple-catalog,#maple-lookup) details { margin-top:10px; }
+  #maple-repair-preview #maple-order-qty { font:inherit; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:4px; min-height:38px; max-width:9em; padding:5px 8px; }
+  #maple-repair-preview .daily-bar { margin:7px 0 9px; }
+  #maple-repair-preview .daily-bar meter { display:block; width:100%; height:12px; accent-color:var(--pine); }
+  #maple-repair-preview #maple-order-draft:disabled { opacity:0.55; }
+</style>
+    </div>
+  </section>
+  <section class="page" id="maple-fresh-intake" hidden><h2>Repair Intake Agent</h2><p>This workspace has no incoming requests yet.</p><button type="button" class="outline" id="maple-open-example">Try the separate Toronto sample request</button></section>
+  <section class="page" id="maple-intake" aria-labelledby="maple-agent" hidden>
+    <h2>Washer won’t drain</h2><p class="context" id="maple-intake-context">Cedar Duplex · MSG-101 · Simulated intake</p>
+    <div id="maple-demo-source">
+      <label class="field" id="maple-channel-field">Intake source
+        <select id="maple-channel"><option value="sms">Incoming SMS</option><option value="phone">Simulated phone call</option></select>
+      </label>
+      <div id="maple-phone-consent" class="box" hidden><label><input type="checkbox" id="maple-consent"> Use the sample call transcript for this request</label><p class="meta">This preview uses a fictional conversation. Your microphone stays off.</p></div>
+    </div>
+    <div class="cols">
+      <div class="stack" id="maple-evidence">
+        <section class="box"><h3>Customer message</h3>
+          <p class="meta" id="maple-source-label">Sam Patel · Incoming SMS</p>
+          <blockquote id="maple-source-quote">“Our washer won't drain. Could someone come by today?”</blockquote>
+        </section>
+        <section><h3>Records found</h3>
+          <div class="entry">Basement washer · DEMO-B400<small>AP-401 · Model verified on a prior visit, WO-004</small></div>
+          <div class="entry">Upstairs washer · Model unknown<small>AP-402 · Location confirmed in NOTE-02</small></div>
+          <div class="entry">Ask which floor the washer is on.<small>KB-01 · Approved company reminder</small></div>
+          <div class="entry" id="maple-learned" hidden>Request a readable model-label photo before selecting parts.<small>Approved from the Cedar Duplex field report · WO-005</small></div>
+        </section>
+      </div>
+      <div class="box rule" id="maple-review">
+        <h3 id="maple-draft-title">Agent’s suggested question</h3>
+        <p id="maple-draft-copy">Which washer needs service, upstairs or basement? When will someone be home?</p>
+        <div id="maple-clarification" hidden>
+          <p class="meta">Sample customer reply</p>
+          <p>“It's the upstairs washer. I'm home from 3 p.m. today. I can send a photo of the model label later.”</p>
+          <dl class="draft">
+            <div><dt>Appliance</dt><dd>AP-402 · Upstairs</dd></div>
+            <div><dt>Model / photo</dt><dd>Unknown / pending</dd></div>
+            <div><dt>Earliest access</dt><dd>15:00</dd></div>
+          </dl>
+          <label class="field" id="maple-confirm-symptom">Reported symptom
+            <input type="text" id="maple-symptom" maxlength="140" value="Washer won't drain">
+          </label>
+        </div>
+        <button type="button" class="action" id="maple-next">Use sample customer reply</button>
+      </div>
+    </div>
+  </section>
+  <div id="maple-status" class="announcement" aria-live="polite"></div>
+</section>
+<script id="maple-schedule-fixture" type="application/json">
+{
+  "travel": {
+    "from_site_id": "S-02",
+    "to_site_id": "S-04",
+    "minutes": 20,
+    "source": "Synthetic travel estimate for this demo"
+  },
+  "shift": {
+    "technician_id": "TECH-02",
+    "date": "2026-12-10",
+    "start": "12:00",
+    "end": "18:00"
+  },
+  "last_booking": {
+    "id": "WO-002",
+    "site_id": "S-02",
+    "appliance_id": "AP-201",
+    "workflow_id": "VISIT-v1",
+    "reported_symptom": "Dryer stops before the cycle ends.",
+    "service_date": "2026-12-10",
+    "scheduled_start": "13:00",
+    "scheduled_end": "14:30",
+    "technician_id": "TECH-02",
+    "status": "scheduled",
+    "completed_at": null
+  },
+  "duration": 60
+}
+</script>
+<script id="maple-operations-fixture" type="application/json">
+{
+  "synthetic": true,
+  "company_id": "COMP-01",
+  "demo_date": "2026-12-10",
+  "timezone": "America/Toronto",
+  "currency": "CAD",
+  "property_contexts": [
+    {
+      "site_id": "S-04",
+      "built_year": {
+        "value": 1998,
+        "source": "PROP-01 · Sample owner handover sheet",
+        "checked_on": "2026-12-02"
+      },
+      "contractor": {
+        "value": "Demo North Mechanical · HVAC installation",
+        "source": "PROP-02 · Sample handover binder, mechanical section",
+        "checked_on": "2026-12-02"
+      },
+      "community": {
+        "value": "Cedar Court · Shared service entrance for both units",
+        "source": "PROP-03 · Sample property manager note",
+        "checked_on": "2026-12-03"
+      },
+      "reference_case_ids": [
+        "CASE-01"
+      ]
+    },
+    {
+      "site_id": "S-03",
+      "built_year": null,
+      "contractor": null,
+      "community": {
+        "value": "Birch Court · Call the household for access",
+        "source": "PROP-04 · Sample intake sheet",
+        "checked_on": "2026-12-09"
+      },
+      "reference_case_ids": []
+    }
+  ],
+  "reference_cases": [
+    {
+      "id": "CASE-01",
+      "source": "Sample archived case note",
+      "recorded_on": "2026-11-19",
+      "summary": "At another duplex, two washers shared one street address. Asking for the floor and label photo identified the unit.",
+      "intake_check": "Confirm the floor and model label at Cedar Duplex before selecting parts."
+    }
+  ],
+  "products": [
+    {
+      "id": "SKU-CLAMP",
+      "label": "Hose clamp",
+      "kind": "Part",
+      "unit": "Each",
+      "reorder_at": 3,
+      "target_quantity": 6
+    },
+    {
+      "id": "SKU-PLIERS",
+      "label": "Clamp pliers",
+      "kind": "Tool",
+      "unit": "Each",
+      "reorder_at": 1,
+      "target_quantity": 2
+    }
+  ],
+  "stock_movements": [
+    {
+      "id": "MOV-01",
+      "product_id": "SKU-CLAMP",
+      "date": "2026-12-02",
+      "quantity": 3,
+      "source": "Opening van count"
+    },
+    {
+      "id": "MOV-02",
+      "product_id": "SKU-CLAMP",
+      "date": "2026-12-03",
+      "quantity": -1,
+      "work_order_id": "WO-004",
+      "source": "Basement washer service note, NOTE-01"
+    },
+    {
+      "id": "MOV-03",
+      "product_id": "SKU-PLIERS",
+      "date": "2026-12-02",
+      "quantity": 1,
+      "source": "Opening van count"
+    }
+  ],
+  "supplier_offers": [
+    {
+      "id": "OFFER-01",
+      "product_id": "SKU-CLAMP",
+      "supplier": "North Parts Demo",
+      "observed_on": "2026-12-10",
+      "unit_price_cents": 325,
+      "regular_price_cents": 400,
+      "basis": "Pickup · per item before tax",
+      "source": "Sample counter quote NP-10"
+    },
+    {
+      "id": "OFFER-02",
+      "product_id": "SKU-CLAMP",
+      "supplier": "Lakeside Tools Demo",
+      "observed_on": "2026-12-10",
+      "unit_price_cents": 380,
+      "regular_price_cents": 380,
+      "basis": "Pickup · per item before tax",
+      "source": "Sample counter quote LT-10"
+    },
+    {
+      "id": "OFFER-03",
+      "product_id": "SKU-PLIERS",
+      "supplier": "North Parts Demo",
+      "observed_on": "2026-12-10",
+      "unit_price_cents": 2600,
+      "regular_price_cents": 2600,
+      "basis": "Pickup · per item before tax",
+      "source": "Sample counter quote NP-11"
+    },
+    {
+      "id": "OFFER-04",
+      "product_id": "SKU-PLIERS",
+      "supplier": "Lakeside Tools Demo",
+      "observed_on": "2026-12-10",
+      "unit_price_cents": 2200,
+      "regular_price_cents": 2800,
+      "basis": "Pickup · per item before tax",
+      "source": "Sample counter quote LT-11"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "PAY-01",
+      "work_order_id": "WO-004",
+      "date": "2026-12-03",
+      "amount_cents": 9500,
+      "source": "Sample payment receipt 901"
+    },
+    {
+      "id": "PAY-02",
+      "work_order_id": "WO-001",
+      "date": "2026-12-10",
+      "amount_cents": 18000,
+      "source": "Sample payment receipt 902"
+    },
+    {
+      "id": "PAY-03",
+      "work_order_id": "WO-004",
+      "date": "2026-12-10",
+      "amount_cents": 6000,
+      "source": "Sample balance payment receipt 903"
+    }
+  ],
+  "trips": [
+    {
+      "id": "TRIP-01",
+      "technician_id": "TECH-01",
+      "work_order_id": "WO-004",
+      "date": "2026-12-03",
+      "odometer_start_km": 4200,
+      "odometer_end_km": 4212,
+      "source": "Sample van log, row 1"
+    },
+    {
+      "id": "TRIP-02",
+      "technician_id": "TECH-01",
+      "work_order_id": "WO-001",
+      "date": "2026-12-10",
+      "odometer_start_km": 4260,
+      "odometer_end_km": 4269,
+      "source": "Sample van log, row 2"
+    },
+    {
+      "id": "TRIP-03",
+      "technician_id": "TECH-01",
+      "work_order_id": "WO-001",
+      "date": "2026-12-10",
+      "odometer_start_km": 4269,
+      "odometer_end_km": 4278,
+      "source": "Sample van log, row 3"
+    }
+  ],
+  "agents": [
+    {
+      "id": "AGENT-INTAKE",
+      "name": "Repair Intake Agent",
+      "provider": "In-house",
+      "scope": "Read service history and prepare a work-order draft for review."
+    },
+    {
+      "id": "AGENT-OFFERS",
+      "name": "Sample Offer Reader",
+      "provider": "Third-party demo",
+      "scope": "Read sample product labels and supplier offers only."
+    }
+  ],
+  "subscription_concept": {
+    "cadence": "Monthly",
+    "status": "Unpriced concept",
+    "description": "A monthly workspace subscription could include the in-house agent collection. Pricing and billing are outside this rehearsal."
+  }
+}
+</script>
+<script id="maple-call-fixture" type="application/json">
+{
+  "source_id": "CALL-101",
+  "related_request_id": "MSG-101",
+  "customer_id": "C-03",
+  "site_id": "S-04",
+  "channel": "Simulated phone call",
+  "received_at": "2026-12-10T10:20:00-05:00",
+  "scenario": "Alternate input for the same Cedar Duplex request. The demo records no audio.",
+  "turns": [
+    {
+      "speaker": "Sam",
+      "text": "Our washer won't drain. Could someone come by today?"
+    },
+    {
+      "speaker": "Alex",
+      "text": "Which washer needs service, upstairs or basement? When will someone be home?"
+    },
+    {
+      "speaker": "Sam",
+      "text": "It's the upstairs washer. I'm home from 3 p.m. today. I can send a photo of the model label later."
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+const mapleOperations = JSON.parse(document.getElementById("maple-operations-fixture").textContent);
+function createExpandedModules(root, data, {load, save, openIntake, isSample = () => true}) {
+  const at = key => root.querySelector("#maple-" + key);
+  const currency = new Intl.NumberFormat("en-CA", {style:"currency", currency:data.currency, currencyDisplay:"code"});
+  const money = cents => currency.format(cents / 100);
+  const product = id => data.products.find(row => row.id === id);
+  const offersFor = id => data.supplier_offers.filter(row => row.product_id === id)
+    .sort((a,b) => a.unit_price_cents - b.unit_price_cents || a.id.localeCompare(b.id));
+  const entriesFor = id => data.stock_movements.filter(row => row.product_id === id && row.date <= data.demo_date);
+  const balanceFor = id => entriesFor(id).reduce((total, row) => total + row.quantity, 0);
+  const quantities = new Map();
+  const savedState = () => {
+    const stored = load() || {};
+    const drafts = {};
+    for (const item of data.products) {
+      const draft = stored.drafts?.[item.id];
+      if (draft && offersFor(item.id).some(row => row.id === draft.offer_id) && Number.isInteger(draft.quantity) && draft.quantity >= 1 && draft.quantity <= 999) {
+        drafts[item.id] = {offer_id:draft.offer_id, quantity:draft.quantity};
+      }
+    }
+    return {connected:stored.connected === true, drafts};
+  };
+  function option(select, value, label) {
+    const item = document.createElement("option");
+    item.value = value;
+    item.textContent = label;
+    select.append(item);
+  }
+  function record(list, title, source) {
+    const row = document.createElement("div");
+    row.className = "entry";
+    row.append(title);
+    if (source) {
+      const note = document.createElement("small");
+      note.textContent = source;
+      row.append(note);
+    }
+    list.append(row);
+  }
+  function showQuote() {
+    const selected = offersFor(at("sku").value).find(row => row.id === at("offer").value);
+    const qty = at("order-qty").valueAsNumber;
+    const valid = Boolean(selected) && Number.isInteger(qty) && qty >= 1 && qty <= 999;
+    at("order-total").textContent = valid ? qty + " × " + money(selected.unit_price_cents) + " = " + money(qty * selected.unit_price_cents) + " before tax." : "Enter a whole quantity from 1 to 999.";
+    at("order-draft").disabled = !valid;
+  }
+  function showStock() {
+    const item = product(at("sku").value);
+    const qtyOnHand = balanceFor(item.id);
+    at("balance").textContent = qtyOnHand + " on hand · Reorder at " + item.reorder_at + " · Target " + item.target_quantity;
+    const list = at("stock-sources");
+    list.replaceChildren();
+    for (const row of entriesFor(item.id)) record(list, (row.quantity > 0 ? "+" : "") + row.quantity + " · " + row.source, row.id + " · " + row.date);
+    const offers = offersFor(item.id);
+    const latestChoice = quantities.get(item.id);
+    const savedDraft = savedState().drafts[item.id];
+    const selection = latestChoice || savedDraft;
+    const select = at("offer");
+    select.replaceChildren();
+    for (const row of offers) {
+      const offerText = row.supplier + " · " + money(row.unit_price_cents);
+      const discount = row.unit_price_cents < row.regular_price_cents ? " · Was " + money(row.regular_price_cents) : "";
+      option(select, row.id, offerText);
+      record(list, offerText + discount, row.id + " · " + row.observed_on + " · " + row.source + " · " + row.basis);
+    }
+    if (selection) select.value = selection.offer_id;
+    at("order-qty").value = selection ? selection.quantity : Math.max(1, item.target_quantity - qtyOnHand);
+    showQuote();
+    const savedOffer = savedDraft && offers.find(row => row.id === savedDraft.offer_id);
+    at("saved-order").textContent = savedOffer
+      ? "Saved draft · " + savedDraft.quantity + " × " + item.label + " · " + savedOffer.supplier + " · " + money(savedDraft.quantity * savedOffer.unit_price_cents) + " before tax. Pending owner review."
+      : "Drafts stay in this workspace. Stock changes when a delivery is recorded.";
+  }
+  function rememberQuote() {
+    quantities.set(at("sku").value, {offer_id:at("offer").value, quantity:at("order-qty").value});
+    showQuote();
+  }
+  function showBuildings() {
+    const key = at("address").value;
+    const site = data.property_contexts.find(row => row.site_id === ({cedar:"S-04",birch:"S-03"}[key] || key));
+    const list = at("property-evidence");
+    list.replaceChildren();
+    if (!site || !isSample()) {
+      record(list, "No sourced building details for this address.");
+      return;
+    }
+    for (const [field, label] of [["built_year","Year built"],["contractor","Recorded contractor"],["community","Community / access"]]) {
+      const fact = site[field];
+      record(list, label + " · " + (fact ? fact.value : "Unknown"), fact ? fact.source + " · Checked " + fact.checked_on : "Awaiting a property record.");
+    }
+    const cases = data.reference_cases.filter(row => site.reference_case_ids.includes(row.id));
+    for (const row of cases) record(list, "Similar case · " + row.summary + " " + row.intake_check, row.id + " · " + row.recorded_on + " · " + row.source + " · Separate property");
+    if (!cases.length) record(list, "No linked similar case.");
+  }
+  function showResults() {
+    const receipts = at("measure").value === "receipts";
+    const rows = receipts ? data.receipts : data.trips;
+    const dates = [...new Set(rows.map(row => row.date))].sort();
+    const selectedDay = dates.includes(at("ledger-day").value) ? at("ledger-day").value : dates[dates.length - 1];
+    at("ledger-day").replaceChildren();
+    for (const day of dates) option(at("ledger-day"), day, day);
+    at("ledger-day").value = selectedDay;
+    const amount = row => receipts ? row.amount_cents : row.odometer_end_km - row.odometer_start_km;
+    const format = n => receipts ? money(n) : n + " km";
+    const totals = dates.map(day => rows.filter(row => row.date === day).reduce((sum,row) => sum + amount(row), 0));
+    const chart = at("result-chart");
+    chart.replaceChildren();
+    const maximum = Math.max(1, ...totals);
+    dates.forEach((day,index) => {
+      const line = document.createElement("div");
+      line.className = "daily-bar";
+      line.append(day + " · " + format(totals[index]));
+      const meter = document.createElement("meter");
+      meter.min = 0;
+      meter.max = maximum;
+      meter.value = totals[index];
+      meter.setAttribute("aria-label", (receipts ? "Collected payments " : "Actual driving distance ") + day);
+      meter.setAttribute("aria-valuetext", format(totals[index]));
+      line.append(meter);
+      chart.append(line);
+    });
+    const list = at("ledger-rows");
+    list.replaceChildren();
+    for (const row of rows.filter(row => row.date === selectedDay)) {
+      const readings = receipts ? "" : " · Odometer " + row.odometer_start_km + "–" + row.odometer_end_km + " km";
+      record(list, row.id + " · " + format(amount(row)) + " · " + row.work_order_id, row.source + readings);
+    }
+  }
+  function showReader() {
+    const connected = savedState().connected;
+    at("connect-offers").textContent = connected ? "Disconnect sample reader" : "Connect sample reader";
+    at("reader").hidden = !connected;
+    at("reader-output").textContent = "";
+    if (connected) {
+      const row = offersFor(at("reader-product").value)[0];
+      at("reader-output").textContent = "Lowest sample unit price · " + money(row.unit_price_cents) + " · " + row.supplier + " · " + row.id + " · " + row.observed_on;
+    }
+  }
+  function render() {
+    for (const el of root.querySelectorAll("[data-expanded]")) el.hidden = (el.dataset.expanded === "populated") !== Boolean(isSample());
+    showBuildings();
+    if (isSample()) {
+      showStock();
+      showResults();
+      showReader();
+    }
+  }
+  at("lookup").append(at("context-template").content.cloneNode(true));
+  for (const item of data.products) {
+    option(at("sku"), item.id, item.label + " · " + item.kind);
+    option(at("reader-product"), item.id, item.label);
+  }
+  const internal = data.agents.find(row => row.id === "AGENT-INTAKE");
+  const external = data.agents.find(row => row.id === "AGENT-OFFERS");
+  at("internal-name").textContent = internal.name;
+  at("internal-scope").textContent = internal.provider + " · " + internal.scope;
+  at("external-name").textContent = external.name;
+  at("external-scope").textContent = external.provider + " · " + external.scope + " Runs locally against the sample catalog.";
+  at("plan-concept").textContent = data.subscription_concept.status + " · " + data.subscription_concept.description;
+  at("address").addEventListener("change", showBuildings);
+  at("sku").addEventListener("change", showStock);
+  at("offer").addEventListener("change", rememberQuote);
+  at("order-qty").addEventListener("input", rememberQuote);
+  at("measure").addEventListener("change", showResults);
+  at("ledger-day").addEventListener("change", showResults);
+  at("reader-product").addEventListener("change", showReader);
+  at("open-intake").addEventListener("click", openIntake);
+  at("order-draft").addEventListener("click", () => {
+    if (!isSample() || at("order-draft").disabled) return;
+    const stored = savedState();
+    stored.drafts[at("sku").value] = {offer_id:at("offer").value, quantity:at("order-qty").valueAsNumber};
+    save(stored, "Reorder draft saved.");
+  });
+  at("connect-offers").addEventListener("click", () => {
+    if (!isSample()) return;
+    const stored = savedState();
+    stored.connected = !stored.connected;
+    save(stored, stored.connected ? "Sample offer reader connected." : "Sample offer reader disconnected.");
+  });
+  render();
+  return {render};
+}
+
+  const root = document.getElementById("maple-repair-preview");
+  const get = name => root.querySelector("#maple-" + name);
+  const modules = {
+    visits: "Today’s visits", unassigned: "Unassigned work orders", finished: "Completed today",
+    calendar: "Technician calendar", tasks: "Team follow-ups",
+    workflow: "Repair visit workflow", shortcut: "Repair Intake Agent & dispatch", lookup: "Property lookup", knowledge: "Company knowledge",
+    stock: "Stock & supplier offers", results: "Operating results", catalog: "Agent catalog"
+  };
+  const standard = Object.keys(modules);
+  const recommended = {
+    first: ["lookup", "shortcut", "visits", "workflow"],
+    hire: ["tasks", "calendar", "workflow", "shortcut", "unassigned", "visits", "finished", "lookup", "knowledge", "stock", "results", "catalog"]
+  };
+  function savedLayout(input, fallback) {
+    return Array.isArray(input) ? [...new Set(input.filter(key => standard.includes(key)))] : fallback.slice();
+  }
+  function firstRun(team) {
+    return team === "team" ? "Owner records the request and confirms the visit. Technician checks the appliance and records findings. Owner arranges follow-up." : "Record the customer, address and appliance. Confirm the visit. Record the outcome, materials and next action.";
+  }
+  function clean(value, max = 120) { return typeof value === "string" ? value.trim().slice(0,max) : ""; }
+  function restoreFounder(raw = {}) {
+    raw = raw || {};
+    return {
+      name:clean(raw.name,60), service:clean(raw.service,90), team: raw.team === "team" ? "team" : "solo",
+      channel:["Phone","SMS","Email"].includes(raw.channel) ? raw.channel : "Phone", flow:clean(raw.flow,420),
+      rows:Array.isArray(raw.rows) ? raw.rows.filter(row => Array.isArray(row) && row.length === 3 && row.every(v=>typeof v === "string")).slice(0,20).map(row=>row.map(v=>clean(v,96))) : [],
+      sources:Array.isArray(raw.sources) ? raw.sources.slice(0,20).map(note=>clean(note,150)) : [],
+      layout:savedLayout(raw.layout, recommended.first)
+    };
+  }
+  function restore(snapshot) {
+    const saved = snapshot?.modelContent || {};
+    const step = Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= 4 ? saved.step : 0;
+    const layout = savedLayout(saved.layout, recommended.hire);
+    const page = snapshot?.privateContent?.view;
+    const priv = snapshot?.privateContent || {};
+    return {
+      view: ["home","agent","guide"].includes(page) ? page : "guide",
+      blank:priv.blank === true, founder:restoreFounder(priv.founder),
+      operations:priv.operations || {}, phone:saved.phone === true, consent:saved.consent === true,
+      confirmedSource: saved.confirmedSource === "CALL-101" ? "CALL-101" : "MSG-101",
+      owner:saved.owner === "Alex" ? "Alex" : "Jamie", taskOwner:saved.taskOwner === "Alex" ? "Alex" : "Jamie",
+      slot: availableSlots.includes(saved.slot) ? saved.slot : 930,
+      symptom:clean(priv.symptom,140) || "Washer won't drain", learned:step === 4 && saved.learned === true,
+      priority: saved.priority === "hire" ? "hire" : "first",
+      records: saved.records === "sheet" ? "sheet" : "blank",
+      plan: ["first","hire"].includes(saved.plan) ? saved.plan : "",
+      layout,
+      step,
+      rule: saved.rule === true,
+      linked: step >= 2 && saved.rule === true && saved.linked === true
+    };
+  }
+  const schedule = JSON.parse(document.getElementById("maple-schedule-fixture").textContent);
+  function minutes(clock) { const [h,m] = clock.split(":").map(Number); return h * 60 + m; }
+  function calendarTime(n) { return String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0"); }
+  const afterPriorVisit = minutes(schedule.last_booking.scheduled_end) + schedule.travel.minutes;
+  const firstTime = Math.max(afterPriorVisit, minutes(schedule.shift.start), 15*60);
+  const availableSlots = [];
+  for (let t = Math.ceil(firstTime/30)*30; t + schedule.duration <= minutes(schedule.shift.end); t+=30) {
+    availableSlots.push(t);
+    const slotOption = document.createElement("option");
+    slotOption.value = t;
+    slotOption.textContent = calendarTime(t) + "–" + calendarTime(t + schedule.duration);
+    get("slot").append(slotOption);
+  }
+  let stored;
+  if (!window.openai?.setWidgetState) {
+    try { stored = JSON.parse(localStorage.getItem("maple-workspace-preview-v2")); } catch {}
+  }
+  let state = restore(window.openai?.widgetState ?? stored);
+  let selectedTool = "";
+  const currentLayout = () => state.blank ? state.founder.layout : state.layout;
+  const setLayout = items => { if (state.blank) state.founder.layout = items; else state.layout = items; };
+  function showPlan() {
+    const hire = state.priority === "hire";
+    get("plan-data").textContent = state.records === "sheet"
+      ? "Map spreadsheet rows and service notes to households, appliances and visits. Review duplicates before import."
+      : "Create a customer record with a service address, appliance location and source. Leave unknown fields open.";
+    get("plan-work").textContent = hire
+      ? "Give intake, dispatch and the field visit an owner. Agree which details Jamie needs before leaving for a job."
+      : "Write the steps for your first booking: capture the request, agree a visit time and record the outcome.";
+    get("plan-view").textContent = hire
+      ? "Start your dashboard with team follow-ups and the technician calendar. Add the repair agent for new requests."
+      : "Put property lookup and repair intake first so the next request starts with your customer’s service history.";
+  }
+  function buildOptions() {
+    const current = currentLayout();
+    const options = current.concat(standard.filter(key => !current.includes(key)));
+    const list = get("picks");
+    list.replaceChildren();
+    for (const key of options) {
+      const row = document.createElement("div");
+      row.className = "option";
+      row.dataset.key = key;
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = current.includes(key);
+      label.append(checkbox, " " + modules[key]);
+      const up = document.createElement("button");
+      up.type = "button";
+      up.className = "up";
+      up.textContent = "Move up";
+      up.setAttribute("aria-label", "Move " + modules[key] + " up");
+      up.addEventListener("click", () => {
+        const previous = row.previousElementSibling;
+        if (!previous) return;
+        list.insertBefore(row, previous);
+        setMoveButtons();
+        if (row.previousElementSibling) up.focus(); else checkbox.focus();
+      });
+      row.append(label, up);
+      list.append(row);
+    }
+    setMoveButtons();
+  }
+  function setMoveButtons() {
+    for (const row of get("picks").children) row.querySelector("button").disabled = !row.previousElementSibling;
+  }
+  function showProperty() {
+    const cedar = get("address").value !== "birch";
+    get("property-data").textContent = cedar ? "Cedar Duplex · Two washers. Basement: DEMO-B400. Upstairs: model unknown." : "Birch Bungalow · Refrigerator. Model unknown. Call to confirm access.";
+    get("property-source").textContent = cedar ? "Service records · WO-004, NOTE-01 and NOTE-02" : "Service records · WO-003 and NOTE-03";
+  }
+  const callExample = JSON.parse(document.getElementById("maple-call-fixture").textContent);
+  const extended = createExpandedModules(root, mapleOperations, {
+    load: () => state.operations,
+    save: (operations, message) => { state.operations = operations; update(message); },
+    openIntake: () => navigate("agent"),
+    isSample: () => !state.blank
+  });
+  function openDirectory() {
+    const directory = get("tool-list");
+    for (const key of standard) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "outline";
+      button.textContent = modules[key];
+      button.addEventListener("click", () => {
+        selectedTool = key;
+        get("directory").open = false;
+        render();
+        get("back-board").focus();
+      });
+      directory.append(button);
+    }
+  }
+  function renderBlankBoard(keys) {
+    const board = get("fresh-board");
+    board.replaceChildren();
+    const f = state.founder;
+    const info = {
+      visits:"0 visits today", unassigned:"0 unassigned work orders", finished:"0 completed today",
+      calendar:"No bookings yet.", tasks:"No outstanding follow-ups.", workflow:f.flow || "Use Founder guide to save your first workflow.",
+      shortcut:"No incoming requests yet.", lookup:f.rows.map(row=>row.join(" · ")).join(" / ") || "Your first household will appear here.",
+      knowledge:"No approved company reminders yet.", stock:"No stock or supplier offers yet.", results:"No recorded receipts or trips yet.", catalog:"No external connections for this company."
+    };
+    for (const key of keys) {
+      const card = document.createElement("section");
+      card.className = "box";
+      const title = document.createElement("h3");
+      title.textContent = modules[key];
+      const line = document.createElement("p");
+      line.textContent = info[key] || "No records yet.";
+      card.append(title,line);
+      board.append(card);
+    }
+  }
+  function fillFounder() {
+    const f = state.founder;
+    get("new-name").value = f.name;
+    get("new-service").value = f.service;
+    get("new-team").value = f.team;
+    get("new-channel").value = f.channel;
+    get("new-flow").value = f.flow || firstRun(f.team);
+  }
+  function addHousehold(row, note = "Founder-entered customer record") {
+    const cleanRow = row.map(val=>val.trim());
+    if (!cleanRow.every(Boolean)) return;
+    const same = item=>item.every((value,i)=>value.toLowerCase() === cleanRow[i].toLowerCase());
+    const position = state.founder.rows.findIndex(same);
+    const exists = position >= 0;
+    if (!exists && state.founder.rows.length >= 20) {
+      get("record-result").textContent = "This preview holds 20 practice records.";
+      return;
+    }
+    if (!exists) {
+      state.founder.rows.push(cleanRow);
+      state.founder.sources[state.founder.rows.length - 1] = note;
+    } else if (note.startsWith("CSV") && !state.founder.sources[position]?.includes(note)) {
+      state.founder.sources[position] = [state.founder.sources[position], note].filter(Boolean).join(" | ").slice(0,150);
+    }
+    get("record-result").textContent = exists ? "This household and appliance are already saved." : "Saved one linked household, address and appliance.";
+    update(get("record-result").textContent);
+  }
+  function readImport() {
+    const lines = get("import-rows").value.trim().split(/\r?\n/);
+    const header = lines.shift() || "";
+    if (header.trim().toLowerCase() !== "household,address,appliance") throw Error("Use the header household,address,appliance.");
+    const rows = new Map();
+    for (const [i,line] of lines.entries()) {
+      if (!line.trim()) continue;
+      const fields = line.match(/(?:"(?:[^"]|"")*"|[^",]+)(?=,|$)/g) || [];
+      if (fields.length !== 3 || fields.join(",") !== line) throw Error("Check CSV row " + (i+2) + ": three values are required.");
+      const values = fields.map(field=>field.replace(/^"|"$/g,"").replace(/""/g,'"').trim());
+      if (values.some(field=>!field || field.length>96)) throw Error("Each field must contain 1–96 characters.");
+      const key = JSON.stringify(values.map(val=>val.toLowerCase()));
+      if (!rows.has(key)) rows.set(key,{values,refs:[]});
+      rows.get(key).refs.push(i+2);
+    }
+    if (!rows.size) throw Error("Add at least one data row.");
+    const existing = new Set(state.founder.rows.map(row=>JSON.stringify(row.map(v=>v.toLowerCase()))));
+    if (new Set([...existing,...rows.keys()]).size > 20) throw Error("This preview holds 20 practice records.");
+    return [...rows.values()];
+  }
+  let reviewedRows = null;
+  function clearImport() {
+    reviewedRows = null;
+    get("import").hidden = true;
+    get("import-review").textContent = "";
+  }
+  function cell(value) {
+    const safe = /^[=+@\-\t\r]/.test(value) ? "'" + value : value;
+    return '"' + safe.replaceAll('"','""') + '"';
+  }
+  function linkedCustomers(founder) {
+    const customers = new Map(), sites = new Map();
+    const identify = (index,key,prefix) => {
+      if (!index.has(key)) index.set(key, prefix + (index.size+1));
+      return index.get(key);
+    };
+    return founder.rows.map(([name,address,unit], i) => {
+      const customerId = identify(customers,name.toLowerCase(),"C-");
+      const siteId = identify(sites,JSON.stringify([customerId,address.toLowerCase()]),"S-");
+      return [customerId,siteId,"AP-"+(i+1),name,address,unit,founder.sources[i] || "Founder-entered customer record"];
+    });
+  }
+  function render() {
+    const {view, step, rule, linked} = state;
+    extended.render();
+    const blank = state.blank;
+    const first = state.founder;
+    get("brand").textContent = blank ? first.name || "New business workspace" : "Maple Leaf Appliance Repair";
+    get("scope").textContent = blank ? "Founder workspace · Practice records" : "Toronto · Interactive preview with sample data";
+    get("sample-guide").hidden = blank;
+    get("foundation").hidden = !blank;
+    get("blank-start").textContent = first.name ? "Reopen my business setup" : "Start a blank workspace";
+    get("startup-records").hidden = !blank;
+    get("fresh-stats").textContent = first.service + " · " + first.channel + " intake · " + first.rows.length + " saved household / appliance records · 0 work orders";
+    get("fresh-steps").textContent = first.flow || "Save a starting workflow in Founder guide.";
+    const customerRecords = linkedCustomers(first);
+    get("fresh-list").textContent = customerRecords.map(([customer,site,appliance,name,address,unit])=>name + " · " + address + " · " + unit + " (" + [customer,site,appliance].join(" / ") + ")").join(" · ") || "No households yet.";
+    const csv = [["household_id","property_id","appliance_id","household","address","appliance","source_note"]];
+    csv.push(...customerRecords);
+    get("export").value = csv.map(row=>row.map(cell).join(",")).join("\n");
+    get("launch").hidden = view !== "guide";
+    get("guide").setAttribute("aria-pressed", String(view === "guide"));
+    get("priority").value = state.priority;
+    get("records").value = state.records;
+    showPlan();
+    const context = {first: "First customer plan", hire: "First hire plan"};
+    get("context").textContent = blank ? (first.name || "New company") + " · Founder dashboard" : "Thursday, December 10 · Alex Morgan, owner" + (state.plan ? " · " + context[state.plan] : "");
+    const board = get("board");
+    const visible = selectedTool ? [selectedTool] : currentLayout();
+    get("tool-view").hidden = !selectedTool;
+    board.hidden = blank;
+    get("fresh-board").hidden = !blank;
+    if (blank) renderBlankBoard(visible);
+    for (const key of standard) get(key).hidden = blank || !visible.includes(key);
+    if (!blank) for (const key of visible) board.append(get(key));
+    get("empty").hidden = visible.length > 0;
+    get("operations").hidden = view !== "home";
+    get("intake").hidden = view !== "agent" || blank;
+    get("fresh-intake").hidden = view !== "agent" || !blank;
+    get("home").setAttribute("aria-pressed", String(view === "home"));
+    get("agent").setAttribute("aria-pressed", String(view === "agent"));
+    get("total").textContent = step >= 2 ? "4" : "3";
+    get("queue").textContent = step === 2 ? "2" : "1";
+    get("complete").textContent = step === 4 ? "2" : "1";
+    get("today-orders").textContent = "WO-001 Willow House · WO-002 Ash Townhouse · WO-003 Birch Bungalow" + (step >= 2 ? " · WO-005 Cedar Duplex" : "");
+    get("queue-orders").textContent = "WO-003 Birch Bungalow" + (step === 2 ? " · WO-005 Cedar Duplex" : "");
+    get("done-orders").textContent = "WO-001 Willow House" + (step === 4 ? " · WO-005 Cedar Duplex" : "");
+    get("visit").hidden = step < 3;
+    const booked = calendarTime(state.slot), end = calendarTime(state.slot + schedule.duration), done = calendarTime(state.slot + 45);
+    get("visit").firstChild.textContent = booked + " · Cedar Duplex";
+    get("visit-state").textContent = step === 4 ? "Jamie Lee · Completed at " + done : "Jamie Lee · Scheduled until " + end;
+    get("followup").textContent = linked ? "Request Cedar Duplex model-label photo · " + (state.taskOwner === "Alex" ? "Alex Morgan" : "Jamie Lee") + " · Open" : "Jamie Lee has no open follow-ups.";
+    get("save-rule").hidden = rule;
+    get("version").textContent = "Current version · VISIT-v" + (rule ? "2" : "1");
+    get("choose-owner").hidden = rule;
+    get("owner").value = state.owner;
+    get("save-rule").textContent = "Assign photo follow-ups to " + state.owner;
+    get("rule-copy").textContent = rule ? state.owner + " owns photo requests for newly confirmed work orders with a missing model-label photo." : "Choose who follows up when a new work order is missing a model-label photo.";
+    get("approve-kb").hidden = step !== 4 || state.learned;
+    get("learned").hidden = !state.learned;
+    get("kb-draft").textContent = state.learned ? "Approved · Request a readable model-label photo before selecting parts. Source: WO-005 field report." : step === 4 ? "Suggested from WO-005: request a readable model-label photo before selecting parts." : "Completed visits can supply new reminders for the owner to review.";
+    get("request-title").textContent = step >= 2 ? "Cedar Duplex work order" : "Incoming request";
+    const note = [
+      "Sam Patel · Awaiting review",
+      "Clarification received · Awaiting approval",
+      "Awaiting dispatch · Customer available from 15:00. Jamie finishes at Ash at 14:30, with a 20-minute drive and a shift ending at 18:00.",
+      "Jamie Lee · Booked " + booked + "–" + end + ". Sample field report: upstairs washer checked. No parts installed. A readable model-label photo is still needed.",
+      "Jamie Lee · Completed at " + done + " · 45 minutes worked · No parts installed. The model-label photo is still pending."
+    ];
+    get("dispatch-note").textContent = note[step];
+    get("dispatch").hidden = step === 4;
+    get("book-options").hidden = step !== 2;
+    get("slot").value = state.slot;
+    get("dispatch").textContent = ["Review with agent","Review draft","Book Jamie at " + booked,"Confirm field report & complete","Completed"][step];
+    if (step >= 2) get("request-title").textContent = "Cedar Duplex work order · WO-005";
+    get("clarification").hidden = step === 0;
+    const phone = state.phone;
+    const blocked = phone && !state.consent;
+    const callSource = callExample.source_id;
+    get("channel").value = phone ? "phone" : "sms";
+    get("consent").checked = state.consent;
+    get("phone-consent").hidden = !phone || (step >= 2 && state.consent);
+    get("evidence").hidden = blocked;
+    get("review").hidden = blocked;
+    get("intake-context").textContent = "Cedar Duplex · " + (phone ? callSource : "MSG-101") + " · Simulated intake";
+    get("source-label").textContent = phone ? "Sample call transcript · " + callSource : "Sam Patel · Incoming SMS";
+    get("source-quote").textContent = phone && state.consent ? callExample.turns.map(turn=>turn.speaker + ": " + turn.text).join("  ") : "“Our washer won't drain. Could someone come by today?”";
+    get("confirm-symptom").hidden = step === 0;
+    get("symptom").readOnly = step >= 2;
+    get("symptom").value = state.symptom;
+    get("draft-title").textContent = step === 0 ? "Agent’s suggested question" : step === 1 ? "Review work order draft" : "Confirmed work order · WO-005";
+    const approval = linked ? state.taskOwner + " owns the linked photo follow-up." : "The photo is marked pending on the order.";
+    get("draft-copy").textContent = step === 0 ? "Which washer needs service, upstairs or basement? When will someone be home?" : step === 1 ? "Review the symptom, appliance and access details before creating the work order." : "Confirmed from " + state.confirmedSource + " under VISIT-v" + (linked ? "2" : "1") + ". " + approval;
+    if (phone && state.consent && !step) {
+      get("draft-title").textContent = "Call ready for review";
+      get("draft-copy").textContent = "Extract the symptom, upstairs location, access time and pending photo from the three turns.";
+    }
+    get("next").textContent = step === 0 ? (phone ? "Draft from call transcript" : "Use sample customer reply") : step === 1 ? "Confirm work order" : "View on dashboard";
+  }
+  function update(message) {
+    render();
+    get("status").textContent = message;
+    const {view, blank, founder, operations, symptom, ...data} = state;
+    const snapshot = {modelContent: data, privateContent: {view,blank,founder,operations,symptom}};
+    if (window.openai?.setWidgetState) window.openai.setWidgetState(snapshot)?.catch(() => {});
+    else try { localStorage.setItem("maple-workspace-preview-v2", JSON.stringify(snapshot)); } catch {}
+  }
+  function navigate(view) {
+    selectedTool = "";
+    state.view = view;
+    update({home:"Company dashboard.", agent:"Repair Intake Agent.", guide:"Founder guide."}[view]);
+    get(view).focus();
+  }
+  get("guide").addEventListener("click", () => navigate("guide"));
+  function openWorkspace(blank, view) {
+    state.blank = blank;
+    clearImport();
+    get("record-result").textContent = "";
+    fillFounder();
+    navigate(view);
+  }
+  get("blank-start").addEventListener("click", () => openWorkspace(true, "guide"));
+  get("sample-start").addEventListener("click", () => openWorkspace(false, "home"));
+  get("open-example").addEventListener("click", () => openWorkspace(false, "agent"));
+  get("new-team").addEventListener("change", () => {
+    const flow = get("new-flow");
+    if (!flow.value || ["solo","team"].some(team => firstRun(team) === flow.value)) flow.value = firstRun(get("new-team").value);
+  });
+  get("foundation-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const f = state.founder;
+    const firstSave = !f.name;
+    f.name = get("new-name").value.trim();
+    f.service = get("new-service").value.trim();
+    f.team = get("new-team").value;
+    f.channel = get("new-channel").value;
+    f.flow = get("new-flow").value.trim();
+    if (firstSave) f.layout = recommended[f.team === "team" ? "hire" : "first"].slice();
+    navigate("home");
+  });
+  get("create-customer").addEventListener("submit", event => {
+    event.preventDefault();
+    addHousehold(["new-customer","new-address","new-unit"].map(name=>get(name).value));
+    event.target.reset();
+  });
+  for (const control of ["import-rows","import-note"]) get(control).addEventListener("input",clearImport);
+  get("review-import").addEventListener("click", () => {
+    clearImport();
+    try {
+      reviewedRows = readImport();
+      get("import-review").textContent = reviewedRows.map(row=>row.values.join(" · ") + " (CSV rows " + row.refs.join(", ") + ")").join(" / ");
+      get("import").hidden = false;
+    } catch (error) { get("import-review").textContent = error.message; }
+  });
+  get("import").addEventListener("click", () => {
+    if (!reviewedRows) return;
+    for (const row of reviewedRows) addHousehold(row.values,("CSV " + row.refs.join("/") + " · " + get("import-note").value.trim()).slice(0,150));
+    clearImport();
+  });
+  get("back-board").addEventListener("click", () => navigate("home"));
+  get("slot").addEventListener("change", () => {state.slot = Number(get("slot").value); update("Proposed visit time selected.");});
+  get("owner").addEventListener("change", () => {state.owner = get("owner").value; update("Follow-up owner selected.");});
+  get("approve-kb").addEventListener("click", () => {state.learned = true; update("Field reminder approved for reuse.");});
+  get("channel").addEventListener("change", () => {
+    state.phone = get("channel").value === "phone";
+    if (state.step < 2) { state.step = 0; state.symptom = "Washer won't drain"; }
+    update("Intake source updated for the same request.");
+  });
+  get("consent").addEventListener("change", () => {
+    state.consent = get("consent").checked;
+    if (!state.consent && state.step < 2) state.step = 0;
+    update("Sample transcript preference saved.");
+  });
+  get("symptom").addEventListener("change", () => {
+    if (state.step === 1) state.symptom = clean(get("symptom").value,140) || "Washer won't drain";
+    update("Reviewed symptom saved.");
+  });
+  for (const name of ["priority","records"]) {
+    get(name).addEventListener("change", () => {
+      state[name] = get(name).value;
+      update("Setup plan updated.");
+    });
+  }
+  get("apply").addEventListener("click", () => {
+    state.plan = state.priority;
+    setLayout(recommended[state.plan].slice());
+    buildOptions();
+    get("settings").open = false;
+    navigate("home");
+  });
+  get("settings").addEventListener("toggle", () => {
+    if (get("settings").open) buildOptions();
+  });
+  get("save-layout").addEventListener("click", () => {
+    setLayout([...get("picks").children].filter(row => row.querySelector("input").checked).map(row => row.dataset.key));
+    selectedTool = "";
+    get("settings").open = false;
+    update("Dashboard preferences saved.");
+    get("settings").querySelector("summary").focus();
+  });
+  get("address").addEventListener("change", showProperty);
+  get("home").addEventListener("click", () => navigate("home"));
+  get("agent").addEventListener("click", () => navigate("agent"));
+  get("save-rule").addEventListener("click", () => {
+    state.rule = true;
+    update("Repair visit workflow version two saved.");
+    get(state.step < 4 && state.layout.includes("shortcut") ? "dispatch" : "home").focus();
+  });
+  get("next").addEventListener("click", () => {
+    if (state.step >= 2) return navigate("home");
+    if (state.phone && !state.consent) return;
+    if (state.step === 1) {
+      state.linked = state.rule;
+      state.taskOwner = state.owner;
+      state.confirmedSource = state.phone ? "CALL-101" : "MSG-101";
+    }
+    state.step++;
+    update(state.step === 1 ? "Draft updated with the customer’s reply." : "Work order confirmed.");
+  });
+  get("dispatch").addEventListener("click", () => {
+    if (state.step < 2) return navigate("agent");
+    if (state.step >= 4) return;
+    state.step++;
+    update(state.step === 3 ? "Jamie booked for " + calendarTime(state.slot) + "." : "Visit completed.");
+    if (state.step === 4) get("home").focus();
+  });
+  window.addEventListener("openai:set_globals", event => {
+    if (event.detail?.globals && "widgetState" in event.detail.globals) {
+      state = restore(event.detail.globals.widgetState);
+      selectedTool = "";
+      fillFounder();
+      render();
+    }
+  });
+  openDirectory();
+  fillFounder();
+  buildOptions();
+  showProperty();
+  render();
+})();
+</script>

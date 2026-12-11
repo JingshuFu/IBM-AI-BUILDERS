@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "company_id": "COMP-01",
+  "demo_date": "2026-12-10",
+  "timezone": "America/Toronto",
+  "currency": "CAD",
+  "property_contexts": [
+    {
+      "site_id": "S-04",
+      "built_year": {"value": 1998, "source": "PROP-01 · Sample owner handover sheet", "checked_on": "2026-12-02"},
+      "contractor": {"value": "Demo North Mechanical · HVAC installation", "source": "PROP-02 · Sample handover binder, mechanical section", "checked_on": "2026-12-02"},
+      "community": {"value": "Cedar Court · Shared service entrance for both units", "source": "PROP-03 · Sample property manager note", "checked_on": "2026-12-03"},
+      "reference_case_ids": ["CASE-01"]
+    },
+    {
+      "site_id": "S-03",
+      "built_year": null,
+      "contractor": null,
+      "community": {"value": "Birch Court · Call the household for access", "source": "PROP-04 · Sample intake sheet", "checked_on": "2026-12-09"},
+      "reference_case_ids": []
+    }
+  ],
+  "reference_cases": [
+    {"id": "CASE-01", "source": "Sample archived case note", "recorded_on": "2026-11-19", "summary": "At another duplex, two washers shared one street address. Asking for the floor and label photo identified the unit.", "intake_check": "Confirm the floor and model label at Cedar Duplex before selecting parts."}
+  ],
+  "products": [
+    {"id": "SKU-CLAMP", "label": "Hose clamp", "kind": "Part", "unit": "Each", "reorder_at": 3, "target_quantity": 6},
+    {"id": "SKU-PLIERS", "label": "Clamp pliers", "kind": "Tool", "unit": "Each", "reorder_at": 1, "target_quantity": 2}
+  ],
+  "stock_movements": [
+    {"id": "MOV-01", "product_id": "SKU-CLAMP", "date": "2026-12-02", "quantity": 3, "source": "Opening van count"},
+    {"id": "MOV-02", "product_id": "SKU-CLAMP", "date": "2026-12-03", "quantity": -1, "work_order_id": "WO-004", "source": "Basement washer service note, NOTE-01"},
+    {"id": "MOV-03", "product_id": "SKU-PLIERS", "date": "2026-12-02", "quantity": 1, "source": "Opening van count"}
+  ],
+  "supplier_offers": [
+    {"id": "OFFER-01", "product_id": "SKU-CLAMP", "supplier": "North Parts Demo", "observed_on": "2026-12-10", "unit_price_cents": 325, "regular_price_cents": 400, "basis": "Pickup · per item before tax", "source": "Sample counter quote NP-10"},
+    {"id": "OFFER-02", "product_id": "SKU-CLAMP", "supplier": "Lakeside Tools Demo", "observed_on": "2026-12-10", "unit_price_cents": 380, "regular_price_cents": 380, "basis": "Pickup · per item before tax", "source": "Sample counter quote LT-10"},
+    {"id": "OFFER-03", "product_id": "SKU-PLIERS", "supplier": "North Parts Demo", "observed_on": "2026-12-10", "unit_price_cents": 2600, "regular_price_cents": 2600, "basis": "Pickup · per item before tax", "source": "Sample counter quote NP-11"},
+    {"id": "OFFER-04", "product_id": "SKU-PLIERS", "supplier": "Lakeside Tools Demo", "observed_on": "2026-12-10", "unit_price_cents": 2200, "regular_price_cents": 2800, "basis": "Pickup · per item before tax", "source": "Sample counter quote LT-11"}
+  ],
+  "receipts": [
+    {"id": "PAY-01", "work_order_id": "WO-004", "date": "2026-12-03", "amount_cents": 9500, "source": "Sample payment receipt 901"},
+    {"id": "PAY-02", "work_order_id": "WO-001", "date": "2026-12-10", "amount_cents": 18000, "source": "Sample payment receipt 902"},
+    {"id": "PAY-03", "work_order_id": "WO-004", "date": "2026-12-10", "amount_cents": 6000, "source": "Sample balance payment receipt 903"}
+  ],
+  "trips": [
+    {"id": "TRIP-01", "technician_id": "TECH-01", "work_order_id": "WO-004", "date": "2026-12-03", "odometer_start_km": 4200, "odometer_end_km": 4212, "source": "Sample van log, row 1"},
+    {"id": "TRIP-02", "technician_id": "TECH-01", "work_order_id": "WO-001", "date": "2026-12-10", "odometer_start_km": 4260, "odometer_end_km": 4269, "source": "Sample van log, row 2"},
+    {"id": "TRIP-03", "technician_id": "TECH-01", "work_order_id": "WO-001", "date": "2026-12-10", "odometer_start_km": 4269, "odometer_end_km": 4278, "source": "Sample van log, row 3"}
+  ],
+  "agents": [
+    {"id":"AGENT-INTAKE","name":"Repair Intake Agent","provider":"In-house","scope":"Read service history and prepare a work-order draft for review."},
+    {"id":"AGENT-OFFERS","name":"Sample Offer Reader","provider":"Third-party demo","scope":"Read sample product labels and supplier offers only."}
+  ],
+  "subscription_concept": {"cadence": "Monthly", "status": "Unpriced concept", "description": "A monthly workspace subscription could include the in-house agent collection. Pricing and billing are outside this rehearsal."}
+}
