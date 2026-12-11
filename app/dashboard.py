@@ -174,21 +174,25 @@ def render_dashboard(conn, workspace_id, navigate_fn=None):
             st.caption("Open **Stock & supplier offers** to check inventory and compare prices.")
             if navigate_fn and st.button("Open Stock & supplier offers"):
                 navigate_fn("Stock & supplier offers")
+                st.rerun()
         elif item_id == "daily_figures":
             st.subheader("Daily operating figures")
             st.caption("Open **Daily operating figures** to view payments and trips.")
             if navigate_fn and st.button("Open Daily figures"):
                 navigate_fn("Daily operating figures")
+                st.rerun()
         elif item_id == "agent_catalog":
             st.subheader("Agent catalog")
             st.caption("Open the **Agent catalog** to manage in-house and third-party agents.")
             if navigate_fn and st.button("Open Agent catalog"):
                 navigate_fn("Agent catalog")
+                st.rerun()
         elif item_id == "knowledge_base":
             st.subheader("Knowledge base")
             st.caption("Open the **Knowledge base** to view approved reminders.")
             if navigate_fn and st.button("Open Knowledge base"):
                 navigate_fn("Knowledge base")
+                st.rerun()
 
     # Always show incoming requests if any
     _render_incoming(conn, workspace_id, navigate_fn)
@@ -237,6 +241,7 @@ def _render_follow_ups_preview(conn, workspace_id, navigate_fn=None):
             st.write(f"**{owner}** · {fu['task'][:60]} · `{fu['work_order_id']}`")
     if navigate_fn and st.button("Open Team follow-ups"):
         navigate_fn("Team follow-ups")
+        st.rerun()
 
 
 def _render_calendar_preview(conn, workspace_id, demo_date):
@@ -278,6 +283,7 @@ def _render_agent_shortcut(conn, workspace_id, name, desc, navigate_fn, nav_targ
     st.write(desc)
     if navigate_fn and st.button(f"Open {name}", key=f"open_{nav_target.replace(' ','_')}"):
         navigate_fn(nav_target)
+        st.rerun()
 
 
 def _render_incoming(conn, workspace_id, navigate_fn=None):
@@ -320,3 +326,4 @@ def _render_incoming(conn, workspace_id, navigate_fn=None):
                                           key=f"intake_{msg['source_id']}"):
                 st.session_state["intake_message_id"] = msg["source_id"]
                 navigate_fn("Repair Intake Agent")
+                st.rerun()
