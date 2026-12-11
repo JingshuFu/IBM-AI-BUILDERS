@@ -208,8 +208,9 @@ def _run_intake(conn, workspace_id, msg_info):
 
     st.divider()
 
-    # Fix #7: session state keyed to stable source_id — never re-initialised on rerun
-    state_key = f"intake_{source_id}"
+    # Bug-A fix: use "intake_state_" prefix to avoid colliding with the
+    # "intake_<source_id>" button key rendered by dashboard._render_incoming.
+    state_key = f"intake_state_{source_id}"
     if state_key not in st.session_state:
         st.session_state[state_key] = {
             "clarification_entered": False,
@@ -285,28 +286,37 @@ def _run_intake(conn, workspace_id, msg_info):
         )
 
         # Appliance selection
+        _PLACEHOLDER = "Select an appliance..."
         ap_options = {
-            f"{ap['type']} ({ap['location']}) `{ap['id']}`": ap["id"]
+            f"{ap['type']} ({ap['location']}) {ap['id']}": ap["id"]
             for ap in appliances
         }
         selected_ap_id = None
         if ap_options:
-            default_ap = state["draft"].appliance_id or list(ap_options.values())[0]
-            default_label = next(
-                (k for k, v in ap_options.items() if v == default_ap),
-                list(ap_options.keys())[0],
-            )
+            draft_ap = state["draft"].appliance_id
+            if draft_ap and draft_ap in ap_options.values():
+                # Draft resolved a specific appliance — pre-select it
+                default_label = next(
+                    k for k, v in ap_options.items() if v == draft_ap
+                )
+                all_labels = list(ap_options.keys())
+                default_index = all_labels.index(default_label)
+            else:
+                # Draft has no appliance (unresolved) — show placeholder first
+                all_labels = [_PLACEHOLDER] + list(ap_options.keys())
+                default_index = 0
             selected_ap_label = st.selectbox(
                 "Appliance",
-                list(ap_options.keys()),
-                index=list(ap_options.keys()).index(default_label),
+                all_labels,
+                index=default_index,
             )
-            selected_ap_id = ap_options[selected_ap_label]
+            selected_ap_id = ap_options.get(selected_ap_label)  # None for placeholder
         else:
             st.warning("No appliances on record for this site.")
 
-        # Fix #8: disable confirm when appliance is still ambiguous
-        if unresolved:
+        # Disable confirm when appliance is still ambiguous OR placeholder is chosen
+        confirm_disabled = bool(unresolved) or selected_ap_id is None
+        if confirm_disabled:
             st.error(
                 "⚠️ Appliance not yet identified — answer the clarification question "
                 "above before confirming."
@@ -319,7 +329,7 @@ def _run_intake(conn, workspace_id, msg_info):
 
         reject_btn = st.form_submit_button("Draft only (do not confirm)")
 
-    if confirm_btn and not unresolved:
+    if confirm_btn and not confirm_disabled:
         order_id = _confirm_order(
             conn,
             workspace_id,

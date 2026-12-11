@@ -183,6 +183,61 @@ The event platform lists **December 10, 2026 at 5:00 p.m. Toronto time** as the 
 
 ---
 
+## Run the prototype
+
+**Python 3.10 or newer is required** (the code uses `int | None` union type syntax
+introduced in Python 3.10).
+
+### Install
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt pytest
+```
+
+### Start
+
+```bash
+streamlit run app/main.py
+```
+
+The app opens in your browser at `http://localhost:8501`.
+
+### Configure a model (optional)
+
+Copy [`.env.example`](.env.example) to `.env`, fill in your credentials and
+source the file before starting:
+
+```bash
+cp .env.example .env
+# edit .env — set INTAKE_MODEL_URL, INTAKE_MODEL_NAME and INTAKE_MODEL_KEY
+set -a && source .env && set +a
+streamlit run app/main.py
+```
+
+Each agent reads its own pair of `*_MODEL_URL` / `*_MODEL_NAME` variables
+(and an optional `*_MODEL_KEY`).  See `.env.example` for the full list and the
+exact endpoint format expected (OpenAI-compatible `/v1/chat/completions`).
+
+### Without a model
+
+When no credentials are set the agents still work: the Repair Intake Agent
+shows **Manual entry** / **📋 Template-based draft**, the Founder Setup uses
+its **Guided template** and the Regional Agent runs in
+**🔍 Local evidence lookup** mode. All four demo paths can be completed
+without a live model connection.
+
+### Run the tests
+
+```bash
+python -m pytest bob-starter -q
+```
+
+Expected: **138 passed, 1 skipped** (or more as tests are added).
+
+---
+
 ## 中文项目说明
 
 **我们帮助服务型创业者在第一位客户到来前，把公司怎样运转想清楚、搭起来。** 创始人决定从第一天记录什么、每一步归谁、哪些工具值得放上首页。等第一位员工加入，人和 AI 都能使用同一份客户资料和公司确认过的经验。演示跟随多伦多的家电维修创业者 Alex Morgan，从独自开业到把工作交给学徒 Jamie Lee。
